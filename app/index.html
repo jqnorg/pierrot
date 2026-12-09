@@ -4,17 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#c8102e">
-<title>Jurado de murgas 2027</title>
+<title>Pierrot</title>
+<meta name="description" content="Puntuá las murgas del Carnaval con tu barra.">
+<link rel="icon" href="img/pierrot-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/pierrot-icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday, fiesta de barrio con amigos, pensado para el celular
-   IDEA la planilla del jurado sobre el tablado: telón rojo, guirnalda de lamparitas
-   PICTURE la tarjeta de puntaje con el número vivo como cartel
-   COLOUR telón #c8102e, papel claro, lamparita #ffc629, ink casi negro; noche vino
-   TYPE Bowlby One (cartel pintado) + Archivo
-   LAYOUT celular: cartel de puntaje fijo arriba, notas abajo, barra de pestañas al pie; escritorio: notas y cartel lado a lado */
-:root{color-scheme:light dark;--bg:light-dark(#fbf7f0,#170a0e);--ink:light-dark(#1b1114,#f6ecdf);--soft:light-dark(#6d5a5f,#c9b4ae);--card:light-dark(#ffffff,#241217);--line:light-dark(#e8ddd2,#3d2229);--red:#c8102e;--bulb:#ffc629;--teal:light-dark(#0b6e69,#4fd1c5);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px)}
+/* Pierrot — marca en brand/README.md
+   Colores: Telón --red #c8102e · Lamparita --bulb #ffc629 · Galera --ink · Papel/Tablado --bg
+            Bambalina --soft · Hilo --line · Lentejuela --teal · Albayalde --cara
+   Tipos: Bowlby One (carteles, números) + Archivo (todo lo demás) */
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f0,#170a0e);--ink:light-dark(#1b1114,#f6ecdf);--soft:light-dark(#6d5a5f,#c9b4ae);--card:light-dark(#ffffff,#241217);--line:light-dark(#e8ddd2,#3d2229);--red:#c8102e;--bulb:#ffc629;--cara:#fffaf0;--teal:light-dark(#0b6e69,#4fd1c5);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -34,7 +36,8 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
 .top{background:var(--red);color:#fff;padding-top:env(safe-area-inset-top,0px)}
 .top svg{display:block;width:100%;height:30px}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:2px;padding-bottom:14px}
-.bar h1{font-size:clamp(22px,5.5vw,40px)}
+.bar h1{font-size:0;line-height:0}
+.bar h1 img{display:block;height:clamp(30px,8vw,44px);width:auto}
 .who{display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.22);border-radius:999px;padding:4px 4px 4px 12px;font-weight:600;font-size:14px;white-space:nowrap;flex:none}
 .who button{background:#fff;color:var(--red);border:0;border-radius:999px;padding:7px 11px;font-weight:800;font-size:13px}
 .scallop{display:block;width:100%;height:12px;background:var(--bg)}
@@ -42,7 +45,7 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
 <header class="top">
   <svg id="bulbs" aria-hidden="true"></svg>
   <div class="wrap bar">
-    <h1>Jurado de murgas 2027</h1>
+    <h1><img src="img/pierrot-wordmark-white.svg" alt="Pierrot" width="160" height="57"></h1>
     <div class="who" id="who" hidden><span id="whoName"></span><button id="change" type="button">Cambiar</button></div>
   </div>
   <svg class="scallop" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path id="scal" fill="var(--red)"/></svg>
@@ -180,6 +183,9 @@ details>summary::-webkit-details-marker{display:none}
 .box b{display:block;font-size:13px;color:var(--soft);font-weight:600}
 .box span{font-weight:800}
 .empty{padding:20px;color:var(--soft)}
+.vacio{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}
+.vacio img{width:64px;height:auto;display:block}
+.vacio span{font-weight:600}
 #otrosSel{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
 </style>
 <section id="v-mios" hidden></section>
@@ -284,7 +290,7 @@ $("sTitle").textContent=`${M[murga]} · ${rName(rueda)}`;
 $("sBig").textContent=p==null?(n?f1(pr):"—"):fmt(p);
 $("sOf").textContent=p==null?(n?`promedio · faltan ${9-n}`:"poné tus notas"):`de ${fmt(MAX)} · prom. ${f1(pr)}`;
 $("sBar").style.width=(p==null?(pr||0)/24:p/MAX)*100+"%"};
-$("save").onclick=async()=>{if(!db){$("saved").textContent="No hay conexión con los datos compartidos.";return}
+$("save").onclick=async()=>{if(!db){$("saved").textContent="Sin conexión: ahora no se puede guardar.";return}
 if(notas.every(x=>x==null)){$("saved").textContent="Poné al menos una nota.";return}
 const id=vid(me,rueda,murga);$("save").disabled=true;$("saved").textContent="Guardando…";
 try{await db.collection("votos").doc(id).set({persona:me,rueda,murga:M[murga],notas:notas.slice(),comentario:$("com").value.slice(0,1000),ts:Date.now()});dirty=false;$("saved").textContent="Guardado ✓"}
@@ -294,6 +300,7 @@ $("del").onclick=async()=>{const id=vid(me,rueda,murga);if(!votes[id]){notas=Arr
 if(!db)return;try{await db.collection("votos").doc(id).delete();dirty=false;$("saved").textContent="Voto borrado"}catch(e){$("saved").textContent="No se pudo borrar."}};
 
 /* cálculos */
+const vacio=t=>`<div class="box empty vacio"><img src="img/pierrot-mark.svg" alt=""><span>${t}</span></div>`;
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
 const calc=()=>{const all=Object.values(votes).filter(v=>v&&P.includes(v.persona)&&M.includes(v.murga)&&R.some(r=>r[0]==v.rueda));
 const rows=M.map(m=>{const by={};R.forEach(([k])=>{by[k]=avg(all.filter(v=>v.murga==m&&v.rueda==k).map(v=>puntaje(v.notas)).filter(x=>x!=null))});
@@ -308,7 +315,7 @@ return{rows,rub,jur,all}};
 /* ranking de una persona */
 const rankOf=(c,who,mine)=>{const list=c.all.filter(v=>v.persona==who).map(v=>({...v,p:puntaje(v.notas),pr:prom(v.notas)})).sort((a,b)=>(b.p??-1)-(a.p??-1)||(b.pr??0)-(a.pr??0));
 const head=`<h2 class="sec">${mine?"Mi ranking":"El ranking de "+esc(who)}</h2>`;
-if(!list.length)return head+`<div class="box empty">${mine?"Todavía no votaste ninguna murga. Andá a «Votar».":esc(who)+" todavía no votó ninguna murga."}</div>`;
+if(!list.length)return head+vacio(mine?"Todavía no puntuaste ninguna murga. Andá a «Votar» y estrená el lápiz.":esc(who)+" todavía no puntuó ninguna murga.");
 return head+`<ol class="rank">${list.map((v,i)=>{const inner=`<span class="pos">${i+1}</span><span class="mid"><b>${esc(v.murga)}</b><small>${esc(rName(v.rueda))} · promedio ${f1(v.pr)}</small>${v.comentario?`<i>${esc(v.comentario)}</i>`:""}</span><span class="tot">${v.p==null?"<small>incompleto</small>":fmt(v.p)}</span>`;
 return `<li>${mine?`<button type="button" class="it${i==0&&v.p!=null?" top1":""}" data-m="${M.indexOf(v.murga)}" data-r="${esc(v.rueda)}">${inner}</button>`:`<div class="it${i==0&&v.p!=null?" top1":""}">${inner}</div>`}</li>`}).join("")}</ol>`+(mine?`<p class="note" style="margin-top:8px">Tocá una murga para editar tus notas.</p>`:"")};
 
@@ -327,7 +334,7 @@ if(view=="otros"){const others=P.filter(p=>p!=me);if(!others.includes(otro))otro
 $("otrosSel").innerHTML=others.map(p=>`<button type="button" data-p="${p}" aria-pressed="${p==otro}">${p}</button>`).join("");$("otrosBody").innerHTML=rankOf(c,otro,false)}
 if(view=="general"){const rows=c.rows.filter(r=>r.tot!=null).sort((a,b)=>a.ptot-b.ptot);
 const av=c.jur.filter(j=>j.avg!=null).map(j=>j.avg),hi=Math.max(...av),lo=Math.min(...av);
-$("v-general").innerHTML=`<h2 class="sec">Ranking general</h2>`+(rows.length?`<ol class="rank">${rows.map(r=>`<li><details><summary class="it${r.ptot==1?" top1":""}"><span class="pos">${r.ptot}</span><span class="mid"><b>${esc(r.m)}${r.ps12&&r.ps12<=10?`<span class="lig">liguilla</span>`:""}</b><small>1ª ${fmt(r.by.r1)} · 2ª ${fmt(r.by.r2)} · Lig ${fmt(r.by.lig)}</small></span><span class="tot">${fmt(r.tot)}<small>${r.n} voto${r.n==1?"":"s"}</small></span></summary><div class="per">${P.map(p=>`<span>${p}<b>${fmt(r.per[p])}</b></span>`).join("")}</div></details></li>`).join("")}</ol><p class="note" style="margin-top:8px">Tocá una murga para ver el total de cada uno.</p>`:`<div class="box empty">Cuando alguien guarde un voto completo aparece acá.</div>`)+
+$("v-general").innerHTML=`<h2 class="sec">Ranking general</h2>`+(rows.length?`<ol class="rank">${rows.map(r=>`<li><details><summary class="it${r.ptot==1?" top1":""}"><span class="pos">${r.ptot}</span><span class="mid"><b>${esc(r.m)}${r.ps12&&r.ps12<=10?`<span class="lig">liguilla</span>`:""}</b><small>1ª ${fmt(r.by.r1)} · 2ª ${fmt(r.by.r2)} · Lig ${fmt(r.by.lig)}</small></span><span class="tot">${fmt(r.tot)}<small>${r.n} voto${r.n==1?"":"s"}</small></span></summary><div class="per">${P.map(p=>`<span>${p}<b>${fmt(r.per[p])}</b></span>`).join("")}</div></details></li>`).join("")}</ol><p class="note" style="margin-top:8px">Tocá una murga para ver el total de cada uno.</p>`:vacio("Cuando alguien de la barra guarde un voto completo, el ranking arranca acá."))+
 `<h2 class="sec">Menciones</h2><div class="grid3">${c.rub.map(r=>`<div class="box"><b>${r.n}</b><span>${r.best?esc(r.best):"—"}</span>${r.best?` · ${f1(r.bv)}`:""}</div>`).join("")}</div>`+
 `<h2 class="sec">El jurado</h2><div class="grid3">${c.jur.map(j=>`<div class="box"><b>${j.p}</b><span>${j.avg==null?"sin votos":"nota media "+f1(j.avg)}</span>${j.n?` · ${j.n} voto${j.n==1?"":"s"}`:""}${av.length>1&&j.avg==hi?" · el más generoso":""}${av.length>1&&j.avg==lo?" · el más exigente":""}</div>`).join("")}</div>`}};
 

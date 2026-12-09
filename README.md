@@ -1,3 +1,5 @@
+<p align="center"><img src="brand/logo/pierrot-lockup.svg" alt="Pierrot" width="420"></p>
+
 # Pierrot
 
 App para vivir el concurso de murgas del Carnaval de Montevideo con tu barra: cada uno puntúa las murgas como si fuera jurado, rubro por rubro y del 1 al 24, y la app arma tu ranking, el de los demás y el general. Además tiene una ficha de cada murga del concurso 2027: títulos, resultados recientes, historia, gente y fuentes.
@@ -10,6 +12,8 @@ Es un proyecto sin fines de lucro.
 app/            La app web (una sola página, pensada 100% para celular)
   index.html    Interfaz y lógica
   fichas.js     Datos de las 20 murgas del 2027 y sus fuentes
+  img/          Logo e íconos que usa la app (copias de brand/logo)
+  manifest.webmanifest  Nombre, colores e ícono para instalarla en el celular
 brand/          La marca
   README.md     Manual de marca: concepto, colores, tipografías, voz, uso del logo
   logo/         Logo, wordmark, íconos de app (SVG y PNG)
