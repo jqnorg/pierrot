@@ -1,0 +1,14 @@
+{
+  "name": "Pierrot",
+  "short_name": "Pierrot",
+  "description": "Puntuá las murgas del Carnaval con tu barra.",
+  "lang": "es-UY",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fbf7f0",
+  "theme_color": "#c8102e",
+  "icons": [
+    { "src": "img/pierrot-icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/pierrot-icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
