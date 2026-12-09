@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c8102e">
+<title>Jurado de murgas 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, fiesta de barrio con amigos, pensado para el celular
+   IDEA la planilla del jurado sobre el tablado: telón rojo, guirnalda de lamparitas
+   PICTURE la tarjeta de puntaje con el número vivo como cartel
+   COLOUR telón #c8102e, papel claro, lamparita #ffc629, ink casi negro; noche vino
+   TYPE Bowlby One (cartel pintado) + Archivo
+   LAYOUT celular: cartel de puntaje fijo arriba, notas abajo, barra de pestañas al pie; escritorio: notas y cartel lado a lado */
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f0,#170a0e);--ink:light-dark(#1b1114,#f6ecdf);--soft:light-dark(#6d5a5f,#c9b4ae);--card:light-dark(#ffffff,#241217);--line:light-dark(#e8ddd2,#3d2229);--red:#c8102e;--bulb:#ffc629;--teal:light-dark(#0b6e69,#4fd1c5);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,.disp{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button,select,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--bulb);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding-left:max(14px,4vw,var(--sl));padding-right:max(14px,4vw,var(--sr))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--red);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+.top svg{display:block;width:100%;height:30px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:2px;padding-bottom:14px}
+.bar h1{font-size:clamp(22px,5.5vw,40px)}
+.who{display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.22);border-radius:999px;padding:4px 4px 4px 12px;font-weight:600;font-size:14px;white-space:nowrap;flex:none}
+.who button{background:#fff;color:var(--red);border:0;border-radius:999px;padding:7px 11px;font-weight:800;font-size:13px}
+.scallop{display:block;width:100%;height:12px;background:var(--bg)}
+</style>
+<header class="top">
+  <svg id="bulbs" aria-hidden="true"></svg>
+  <div class="wrap bar">
+    <h1>Jurado de murgas 2027</h1>
+    <div class="who" id="who" hidden><span id="whoName"></span><button id="change" type="button">Cambiar</button></div>
+  </div>
+  <svg class="scallop" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path id="scal" fill="var(--red)"/></svg>
+</header>
+
+<style>
+.pick{padding:18px 0 40px}
+.pick h2{font-size:clamp(30px,8vw,48px);margin-bottom:16px}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.names button{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 14px;text-align:left;font-family:"Bowlby One",Impact,sans-serif;font-size:clamp(20px,5.5vw,26px);min-height:72px;overflow-wrap:anywhere}
+.names button:active{border-color:var(--red);transform:scale(.98)}
+</style>
+<main class="wrap">
+<section class="pick" id="pick" hidden>
+  <h2>¿Quién sos?</h2>
+  <div class="names" id="names"></div>
+</section>
+
+<style>
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:4px 0 16px}
+.tabs button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:9px 6px;font-weight:800;font-size:15px;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{color:var(--soft);font-size:14px;margin:0 0 10px}
+.note:empty{display:none}
+@media(max-width:720px){
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;margin:0;gap:0;background:var(--card);border-top:1px solid var(--line);padding:6px max(6px,var(--sl)) calc(6px + var(--sb)) max(6px,var(--sr));box-shadow:0 -6px 18px rgba(0,0,0,.08)}
+.tabs button{border:0;border-radius:12px;font-size:12.5px;padding:12px 1px;background:transparent;letter-spacing:-.1px}
+.tabs button[aria-selected=true]{background:var(--red);color:#fff}
+#app{padding-bottom:calc(80px + var(--sb))}
+}
+</style>
+<div id="app" hidden>
+<nav class="tabs" role="tablist">
+  <button role="tab" data-v="mios" aria-selected="true">Mi ranking</button>
+  <button role="tab" data-v="votar" aria-selected="false">Votar</button>
+  <button role="tab" data-v="otros" aria-selected="false">Los demás</button>
+  <button role="tab" data-v="general" aria-selected="false">General</button>
+  <button role="tab" data-v="murgas" aria-selected="false">Murgas</button>
+</nav>
+<p class="note" id="status"></p>
+
+<style>
+.seg{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:6px;margin-bottom:10px}
+.seg button{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:10px 6px;font-weight:700;min-height:44px;white-space:nowrap}
+.seg button[aria-pressed=true]{border-color:var(--red);background:var(--red);color:#fff}
+.chips{display:flex;gap:6px;margin:0 0 14px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.chips button{flex:none;scroll-snap-align:start;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;font-size:14.5px;font-weight:600;white-space:nowrap;min-height:44px}
+.chips button.done{border-color:var(--teal);color:var(--teal)}
+.chips button.done::after{content:" ✓"}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media(min-width:721px){.chips{flex-wrap:wrap;overflow:visible}}
+</style>
+<section id="v-votar">
+  <div class="seg" id="ruedas"></div>
+  <div class="chips" id="murgas"></div>
+  <button type="button" class="flink" id="fichaBtn"></button>
+
+<style>
+.sheet{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-areas:"rows sum" "rows save";gap:0;background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:clip}
+.rows{grid-area:rows;padding:6px 16px 10px}
+.r{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.r:last-child{border-bottom:0}
+.r label{grid-column:1/3;grid-row:1;font-weight:700;font-size:15.5px;line-height:1.2}
+.r label small{color:var(--soft);font-weight:400;font-size:13px}
+.r .v{grid-column:3;grid-row:1;font:800 24px Archivo,sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+.r .st{grid-row:2}
+.r input{grid-column:2;grid-row:2}
+.r.unset .v{color:var(--soft)}
+.r.unset input{opacity:.4}
+.st{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:transparent;font-weight:800;font-size:22px;line-height:1}
+.st:active{background:var(--line)}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--red);touch-action:pan-y}
+.sum{grid-area:sum;background:var(--red);color:#fff;padding:20px 18px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;align-content:start;gap:4px 12px}
+.sum .lab{font-weight:700;font-size:15px;line-height:1.25;grid-column:1/-1}
+.sum .big{font-family:"Bowlby One",Impact,sans-serif;font-size:clamp(44px,8vw,80px);line-height:.95;white-space:nowrap}
+.sum .of{font-size:14px;opacity:.9;align-self:center}
+.meter{grid-column:1/-1;height:10px;border-radius:999px;background:rgba(255,255,255,.25);overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;background:var(--bulb);width:0;transition:width .3s}
+.save{grid-area:save;background:var(--red);color:#fff;padding:6px 18px 18px;display:flex;flex-direction:column;gap:10px}
+.save label{font-weight:700;font-size:15px}
+.save textarea{width:100%;min-height:80px;border-radius:12px;border:0;padding:10px 12px;background:rgba(255,255,255,.96);color:#1b1114;font-size:16px;resize:vertical}
+.act{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+.btn{border:0;border-radius:14px;padding:13px 16px;font-weight:800;min-height:50px;font-size:16px}
+.btn.main{background:var(--bulb);color:#1b1114}
+.btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
+.saved{font-size:14px;min-height:1.3em;font-weight:600}
+@media(max-width:720px){
+.sheet{grid-template-columns:minmax(0,1fr);grid-template-areas:"sum" "rows" "save";border-radius:18px;overflow:visible}
+.sum{position:sticky;top:0;z-index:5;border-radius:16px 16px 0 0;padding:12px 14px 10px;box-shadow:0 6px 14px rgba(0,0,0,.12)}
+.sum .lab{font-size:14px}
+.sum .big{font-size:44px}
+.save{border-radius:0 0 16px 16px;padding:14px}
+.rows{padding:2px 12px 6px}
+}
+</style>
+  <div class="sheet">
+    <div class="sum">
+      <div class="lab" id="sTitle"></div>
+      <div class="big" id="sBig">—</div>
+      <div class="of" id="sOf"></div>
+      <div class="meter"><i id="sBar"></i></div>
+    </div>
+    <div class="rows" id="rows"></div>
+    <div class="save">
+      <label for="com">Comentario</label>
+      <textarea id="com" placeholder="El cuplé de..., la retirada..."></textarea>
+      <div class="act"><button class="btn main" id="save" type="button">Guardar</button><button class="btn ghost" id="del" type="button">Borrar</button></div>
+      <div class="saved" id="saved" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+h2.sec{font-size:clamp(22px,6vw,28px);margin:22px 0 10px}
+h2.sec:first-child{margin-top:0}
+.rank{list-style:none;margin:0;padding:0;background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden}
+.rank>li{border-bottom:1px solid var(--line)}
+.rank>li:last-child{border-bottom:0}
+.it{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;width:100%;background:none;border:0;text-align:left}
+.it.top1{background:color-mix(in srgb,var(--bulb) 32%,transparent)}
+.pos{font-family:"Bowlby One",Impact,sans-serif;font-size:22px;text-align:center}
+.mid b{display:block;font-size:16px;line-height:1.25}
+.mid small{display:block;color:var(--soft);font-size:13.5px;margin-top:2px}
+.mid i{display:block;font-style:normal;font-size:14px;margin-top:4px;overflow-wrap:anywhere}
+.tot{font:800 20px Archivo,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.tot small{display:block;font-size:12px;font-weight:600;color:var(--soft)}
+.lig{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:var(--teal);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+details>summary{list-style:none;cursor:pointer}
+details>summary::-webkit-details-marker{display:none}
+.per{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:6px 14px;padding:0 14px 14px 3.6em;font-size:14px}
+.per span{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding:3px 0}
+.per span b{font-variant-numeric:tabular-nums}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:11px 13px;font-size:15px}
+.box b{display:block;font-size:13px;color:var(--soft);font-weight:600}
+.box span{font-weight:800}
+.empty{padding:20px;color:var(--soft)}
+#otrosSel{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+</style>
+<section id="v-mios" hidden></section>
+<section id="v-otros" hidden><div class="seg" id="otrosSel"></div><div id="otrosBody"></div></section>
+<section id="v-general" hidden></section>
+<style>
+.flink{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--red);font-weight:800;font-size:15px;padding:4px 0 12px;min-height:44px}
+.fl .it{grid-template-columns:2.6em minmax(0,1fr) auto}
+.tc{width:2.5em;height:2.5em;border-radius:50%;background:var(--bulb);color:#1b1114;display:grid;place-items:center;font:800 16px Archivo,sans-serif;line-height:1}
+.tc.z{background:transparent;border:2px solid var(--line);color:var(--soft)}
+.go{color:var(--soft);font-size:24px;font-weight:400}
+.tagd{display:inline-block;font-size:11.5px;font-weight:800;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px;background:var(--ink);color:var(--bg)}
+.palm{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px;display:grid;gap:7px}
+.palm button{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 2em;gap:10px;align-items:center;border:0;background:none;padding:2px 0;text-align:left;font-size:14px;font-weight:600}
+.palm button span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.palm i{display:block;height:12px;border-radius:999px;background:var(--red)}
+.palm b{font:800 15px Archivo,sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+.fback{border:0;background:none;font-weight:800;font-size:15px;padding:0 0 10px;min-height:44px;color:var(--ink)}
+.fhead{background:var(--red);color:#fff;border-radius:20px;padding:18px 16px 16px;position:relative;overflow:hidden}
+.fhead h2{font-size:clamp(28px,8vw,44px);line-height:1.02;margin:0 0 8px;overflow-wrap:anywhere}
+.fhead p{margin:0;font-size:14.5px;opacity:.92;line-height:1.35}
+.fhead .ll{display:inline-block;margin-top:12px;background:var(--bulb);color:#1b1114;font-weight:800;font-size:13.5px;border-radius:10px;padding:6px 10px;line-height:1.3}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0 4px}
+.stats div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 11px}
+.stats b{display:block;font-size:12.5px;color:var(--soft);font-weight:600}
+.stats span{display:block;font-weight:800;font-size:15px;line-height:1.25;margin-top:2px;overflow-wrap:anywhere}
+.stats .n{font:800 30px "Bowlby One",Impact,sans-serif;line-height:1}
+.fsec{font-size:20px;margin:22px 0 8px}
+.yrs{display:flex;flex-wrap:wrap;gap:6px}
+.yr{font:800 15px Archivo,sans-serif;background:var(--bulb);color:#1b1114;border-radius:9px;padding:6px 9px;font-variant-numeric:tabular-nums}
+.yr.sh{background:transparent;border:2px dashed var(--bulb);color:var(--ink);padding:4px 7px}
+.ftxt p{margin:0 0 10px;font-size:16px;line-height:1.5}
+.ppl{list-style:none;margin:0;padding:0;background:var(--card);border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.ppl li{padding:10px 14px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.3}
+.ppl li:last-child{border-bottom:0}
+.ppl small{display:block;color:var(--soft);font-size:13.5px;margin-top:1px}
+.mlist{margin:0;padding-left:1.1em;font-size:15px;line-height:1.45}
+.mlist li{margin-bottom:4px}
+.src{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.src a{display:block;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;text-decoration:none;overflow-wrap:anywhere}
+.src a::after{content:" ↗";color:var(--soft)}
+.fnav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+.fnav button{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:12px 10px;font-weight:700;font-size:14px;min-height:50px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fvote{width:100%;margin-top:16px;background:var(--red);color:#fff}
+.legend{font-size:13px;color:var(--soft);margin:8px 0 0}
+</style>
+<section id="v-murgas" hidden></section>
+<p class="note" style="margin:24px 0">Pesos de cada rubro iguales a los del concurso oficial (reglamento 2026): máximo 1080 por rueda.</p>
+</div>
+</main>
+
+<script src="fichas.js"></script>
+<script>
+{
+const P=["Mauri","Joaco","Leo","Mili","Vichadero","Lucas","Valentina"];
+const M=["Agarrate Catalina","Araca la Cana","Asaltantes con Patente","Cayó la Cabra","Doña Bastarda","Falta y Resto","Jardín del Pueblo","La Farola de Treinta y Tres","La Gran Muñeca","La Justa","La Margarita","La Mojigata","La Nueva Milonga","La Reina de la Teja","La Trasnochada","Los Diablos Verdes","Patos Cabreros","Queso Magro","Sorda de un Oído","Un Título Viejo"];
+const R=[["r1","1ª rueda"],["r2","2ª rueda"],["lig","Liguilla"]];
+const S=[["Voces y arreglos","coro, afinación",8],["Musicalidad","músicas, batería",4],["Textos","crítica, humor",8],["Interpretación","cómo se dice",4],["Puesta en escena","movimiento",2],["Acción escénica","actuación",2],["Vestuario","",2],["Maquillaje","",1],["Visión global","el todo",14]];
+const MAX=S.reduce((a,s)=>a+s[2],0)*24;
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const slug=t=>String(t).normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-");
+const fmt=n=>n==null?"—":Math.round(n).toLocaleString("es-UY");
+const f1=n=>n==null?"—":n.toLocaleString("es-UY",{minimumFractionDigits:1,maximumFractionDigits:1});
+const rName=k=>(R.find(r=>r[0]==k)||["",""])[1];
+let ficha=null,orden="az",dirty=false,me=null,otro=null,view="mios",rueda="r1",murga=0,notas=Array(9).fill(null),votes={},db=null;
+try{me=localStorage.getItem("murgas.me")}catch(e){}
+if(!P.includes(me))me=null;
+
+/* decoración: lamparitas y telón */
+const drawTop=()=>{const s=$("bulbs"),W=s.clientWidth||400,n=Math.max(7,Math.round(W/42));let d=`<path d="M0 4 Q${W/2} 20 ${W} 4" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="2"/>`;
+for(let i=0;i<n;i++){const x=(i+.5)*W/n,t=x/W,y=4+16*t*(1-t)*2;d+=`<rect x="${x-2.5}" y="${y}" width="5" height="4" fill="#2b1a1a"/><circle cx="${x}" cy="${y+9}" r="5" fill="${i%3==1?"#fff3c4":"#ffc629"}"/>`}s.innerHTML=d;
+let p="M0 0";const k=Math.max(6,Math.round(W/60));for(let i=0;i<k;i++){const a=i*100/k,b=(i+1)*100/k;p+=` L${a} 0 Q${(a+b)/2} 12 ${b} 0`}$("scal").setAttribute("d",p+" Z")};
+const roTop=new ResizeObserver(drawTop);roTop.observe($("bulbs"));
+
+const vid=(p,r,m)=>`${slug(p)}~${r}~${slug(M[m])}`;
+const puntaje=n=>Array.isArray(n)&&n.length==9&&n.every(x=>typeof x=="number")?n.reduce((a,x,i)=>a+x*S[i][2],0):null;
+const prom=n=>{const v=(Array.isArray(n)?n:[]).filter(x=>typeof x=="number");return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
+
+/* elegir persona */
+$("names").innerHTML=P.map(p=>`<button type="button" data-p="${p}">${p}</button>`).join("");
+$("names").onclick=e=>{const b=e.target.closest("button");if(!b)return;me=b.dataset.p;view="mios";try{localStorage.setItem("murgas.me",me)}catch(e){}show()};
+$("change").onclick=()=>{me=null;show()};
+const show=()=>{$("pick").hidden=!!me;$("app").hidden=!me;$("who").hidden=!me;if(me){$("whoName").textContent=me;loadEditor();render()}};
+
+/* pestañas */
+document.querySelector(".tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;view=b.dataset.v;if(view=="murgas")ficha=null;render();window.scrollTo(0,0)};
+
+/* editor */
+$("ruedas").innerHTML=R.map(([k,l])=>`<button type="button" data-r="${k}">${l}</button>`).join("");
+$("ruedas").onclick=e=>{const b=e.target.closest("button");if(!b)return;rueda=b.dataset.r;loadEditor();render()};
+$("murgas").onclick=e=>{const b=e.target.closest("button");if(!b)return;murga=+b.dataset.m;loadEditor();render();centerChip()};
+const centerChip=()=>{const b=$("murgas").querySelector('[aria-pressed="true"]');if(b)b.scrollIntoView({block:"nearest",inline:"center"})};
+$("rows").innerHTML=S.map(([n,h],i)=>`<div class="r unset" id="row${i}"><label for="rg${i}">${n}${h?` <small>· ${h}</small>`:""}</label><span class="v" id="v${i}">—</span><button class="st" type="button" data-i="${i}" data-d="-1" aria-label="Menos ${n}">−</button><input id="rg${i}" type="range" min="0" max="24" step="1" value="12" data-i="${i}"><button class="st" type="button" data-i="${i}" data-d="1" aria-label="Más ${n}">+</button></div>`).join("");
+$("rows").addEventListener("input",e=>{const i=e.target.dataset.i;if(i==null)return;notas[i]=+e.target.value;dirty=true;paintEditor()});
+$("rows").addEventListener("click",e=>{const b=e.target.closest(".st");if(!b)return;const i=+b.dataset.i;const c=notas[i]==null?12:notas[i];notas[i]=Math.min(24,Math.max(0,c+(+b.dataset.d)));dirty=true;paintEditor()});
+$("com").addEventListener("input",()=>{dirty=true});
+const loadEditor=()=>{dirty=false;const v=me&&votes[vid(me,rueda,murga)];notas=v&&Array.isArray(v.notas)?v.notas.map(x=>typeof x=="number"?x:null).slice(0,9):Array(9).fill(null);while(notas.length<9)notas.push(null);$("com").value=v&&typeof v.comentario=="string"?v.comentario:"";$("saved").textContent="";paintEditor()};
+const paintEditor=()=>{notas.forEach((x,i)=>{$("row"+i).classList.toggle("unset",x==null);$("rg"+i).value=x==null?12:x;$("v"+i).textContent=x==null?"—":x});
+const p=puntaje(notas),pr=prom(notas),n=notas.filter(x=>x!=null).length;
+$("sTitle").textContent=`${M[murga]} · ${rName(rueda)}`;
+$("sBig").textContent=p==null?(n?f1(pr):"—"):fmt(p);
+$("sOf").textContent=p==null?(n?`promedio · faltan ${9-n}`:"poné tus notas"):`de ${fmt(MAX)} · prom. ${f1(pr)}`;
+$("sBar").style.width=(p==null?(pr||0)/24:p/MAX)*100+"%"};
+$("save").onclick=async()=>{if(!db){$("saved").textContent="No hay conexión con los datos compartidos.";return}
+if(notas.every(x=>x==null)){$("saved").textContent="Poné al menos una nota.";return}
+const id=vid(me,rueda,murga);$("save").disabled=true;$("saved").textContent="Guardando…";
+try{await db.collection("votos").doc(id).set({persona:me,rueda,murga:M[murga],notas:notas.slice(),comentario:$("com").value.slice(0,1000),ts:Date.now()});dirty=false;$("saved").textContent="Guardado ✓"}
+catch(e){$("saved").textContent=e&&e.code=="invalid_argument"?"No tenés permiso para guardar: pedile al dueño acceso de Colaborador.":"No se pudo guardar, probá de nuevo."}
+$("save").disabled=false};
+$("del").onclick=async()=>{const id=vid(me,rueda,murga);if(!votes[id]){notas=Array(9).fill(null);$("com").value="";dirty=false;paintEditor();return}
+if(!db)return;try{await db.collection("votos").doc(id).delete();dirty=false;$("saved").textContent="Voto borrado"}catch(e){$("saved").textContent="No se pudo borrar."}};
+
+/* cálculos */
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const calc=()=>{const all=Object.values(votes).filter(v=>v&&P.includes(v.persona)&&M.includes(v.murga)&&R.some(r=>r[0]==v.rueda));
+const rows=M.map(m=>{const by={};R.forEach(([k])=>{by[k]=avg(all.filter(v=>v.murga==m&&v.rueda==k).map(v=>puntaje(v.notas)).filter(x=>x!=null))});
+const per={};P.forEach(p=>{const ps=all.filter(v=>v.murga==m&&v.persona==p).map(v=>puntaje(v.notas)).filter(x=>x!=null);per[p]=ps.length?ps.reduce((a,b)=>a+b,0):null});
+const s12=by.r1==null&&by.r2==null?null:(by.r1||0)+(by.r2||0);const tot=s12==null&&by.lig==null?null:(s12||0)+(by.lig||0);
+return{m,by,per,s12,tot,n:all.filter(v=>v.murga==m&&puntaje(v.notas)!=null).length}});
+const rk=k=>{const sorted=rows.filter(r=>r[k]!=null).map(r=>r[k]).sort((a,b)=>b-a);rows.forEach(r=>r["p"+k]=r[k]==null?null:sorted.indexOf(r[k])+1)};rk("tot");rk("s12");
+const rub=S.map((s,i)=>{let best=null,bv=-1;M.forEach(m=>{const a=avg(all.filter(v=>v.murga==m).map(v=>Array.isArray(v.notas)?v.notas[i]:null).filter(x=>typeof x=="number"));if(a!=null&&a>bv){bv=a;best=m}});return{n:s[0],best,bv}});
+const jur=P.map(p=>({p,n:all.filter(v=>v.persona==p&&puntaje(v.notas)!=null).length,avg:avg(all.filter(v=>v.persona==p).map(v=>prom(v.notas)).filter(x=>x!=null))}));
+return{rows,rub,jur,all}};
+
+/* ranking de una persona */
+const rankOf=(c,who,mine)=>{const list=c.all.filter(v=>v.persona==who).map(v=>({...v,p:puntaje(v.notas),pr:prom(v.notas)})).sort((a,b)=>(b.p??-1)-(a.p??-1)||(b.pr??0)-(a.pr??0));
+const head=`<h2 class="sec">${mine?"Mi ranking":"El ranking de "+esc(who)}</h2>`;
+if(!list.length)return head+`<div class="box empty">${mine?"Todavía no votaste ninguna murga. Andá a «Votar».":esc(who)+" todavía no votó ninguna murga."}</div>`;
+return head+`<ol class="rank">${list.map((v,i)=>{const inner=`<span class="pos">${i+1}</span><span class="mid"><b>${esc(v.murga)}</b><small>${esc(rName(v.rueda))} · promedio ${f1(v.pr)}</small>${v.comentario?`<i>${esc(v.comentario)}</i>`:""}</span><span class="tot">${v.p==null?"<small>incompleto</small>":fmt(v.p)}</span>`;
+return `<li>${mine?`<button type="button" class="it${i==0&&v.p!=null?" top1":""}" data-m="${M.indexOf(v.murga)}" data-r="${esc(v.rueda)}">${inner}</button>`:`<div class="it${i==0&&v.p!=null?" top1":""}">${inner}</div>`}</li>`}).join("")}</ol>`+(mine?`<p class="note" style="margin-top:8px">Tocá una murga para editar tus notas.</p>`:"")};
+
+/* render */
+const render=()=>{if(!me)return;
+document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v==view));
+["votar","mios","otros","general","murgas"].forEach(v=>$("v-"+v).hidden=v!=view);
+document.querySelectorAll("#ruedas button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.r==rueda));
+$("murgas").innerHTML=M.map((m,i)=>`<button type="button" data-m="${i}" aria-pressed="${i==murga}" class="${votes[vid(me,rueda,i)]?"done":""}">${esc(m)}</button>`).join("");
+paintEditor();
+const c=calc();
+$("fichaBtn").textContent=`Ver ficha de ${M[murga]} →`;
+if(view=="murgas")murgasView();
+if(view=="mios")$("v-mios").innerHTML=rankOf(c,me,true);
+if(view=="otros"){const others=P.filter(p=>p!=me);if(!others.includes(otro))otro=others[0];
+$("otrosSel").innerHTML=others.map(p=>`<button type="button" data-p="${p}" aria-pressed="${p==otro}">${p}</button>`).join("");$("otrosBody").innerHTML=rankOf(c,otro,false)}
+if(view=="general"){const rows=c.rows.filter(r=>r.tot!=null).sort((a,b)=>a.ptot-b.ptot);
+const av=c.jur.filter(j=>j.avg!=null).map(j=>j.avg),hi=Math.max(...av),lo=Math.min(...av);
+$("v-general").innerHTML=`<h2 class="sec">Ranking general</h2>`+(rows.length?`<ol class="rank">${rows.map(r=>`<li><details><summary class="it${r.ptot==1?" top1":""}"><span class="pos">${r.ptot}</span><span class="mid"><b>${esc(r.m)}${r.ps12&&r.ps12<=10?`<span class="lig">liguilla</span>`:""}</b><small>1ª ${fmt(r.by.r1)} · 2ª ${fmt(r.by.r2)} · Lig ${fmt(r.by.lig)}</small></span><span class="tot">${fmt(r.tot)}<small>${r.n} voto${r.n==1?"":"s"}</small></span></summary><div class="per">${P.map(p=>`<span>${p}<b>${fmt(r.per[p])}</b></span>`).join("")}</div></details></li>`).join("")}</ol><p class="note" style="margin-top:8px">Tocá una murga para ver el total de cada uno.</p>`:`<div class="box empty">Cuando alguien guarde un voto completo aparece acá.</div>`)+
+`<h2 class="sec">Menciones</h2><div class="grid3">${c.rub.map(r=>`<div class="box"><b>${r.n}</b><span>${r.best?esc(r.best):"—"}</span>${r.best?` · ${f1(r.bv)}`:""}</div>`).join("")}</div>`+
+`<h2 class="sec">El jurado</h2><div class="grid3">${c.jur.map(j=>`<div class="box"><b>${j.p}</b><span>${j.avg==null?"sin votos":"nota media "+f1(j.avg)}</span>${j.n?` · ${j.n} voto${j.n==1?"":"s"}`:""}${av.length>1&&j.avg==hi?" · el más generoso":""}${av.length>1&&j.avg==lo?" · el más exigente":""}</div>`).join("")}</div>`}};
+
+/* fichas de murgas */
+const nT=m=>(FICHAS[m]?.t||[]).length;
+const pos26=m=>{const x=/^(\d+)ª/.exec(FICHAS[m]?.r26||"");return x?+x[1]:99};
+const corto=m=>{const f=FICHAS[m];if(!f)return"";const r=/^\d+ª/.test(f.r26)?`2026: ${f.r26.split(" · ")[0]}`:"2026: no compitió";return r};
+const murgasView=()=>{const el=$("v-murgas");
+if(ficha!=null){const m=M[ficha],f=FICHAS[m]||{t:[],hist:[],gente:[],menc:[],src:[]};
+const prev=(ficha+M.length-1)%M.length,next=(ficha+1)%M.length,n=nT(m),sh=f.t.filter(y=>y.endsWith("c")).length;
+el.innerHTML=`<button type="button" class="fback" data-a="back">← Todas las murgas</button>
+<div class="fhead"><h2>${esc(m)}</h2><p>${esc(f.ori||"")}</p>${f.llega?`<span class="ll">2027 · ${esc(f.llega)}</span>`:""}</div>
+<div class="stats"><div><b>Primeros premios</b><span class="n">${n}</span></div><div><b>Carnaval 2026</b><span>${esc(f.r26||"—")}</span></div><div><b>Carnaval 2025</b><span>${esc(f.r25||"—")}</span></div></div>
+${n?`<h3 class="fsec">Títulos</h3><div class="yrs">${f.t.map(y=>`<span class="yr${y.endsWith("c")?" sh":""}">${y.replace("c","")}</span>`).join("")}</div>${sh?`<p class="legend">Con borde punteado: primer premio compartido.</p>`:""}`:""}
+<h3 class="fsec">Historia</h3><div class="ftxt">${f.hist.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
+<h3 class="fsec">Gente</h3>${f.gente.length?`<ul class="ppl">${f.gente.map(([a,b])=>`<li>${esc(a)}<small>${esc(b)}</small></li>`).join("")}</ul>`:`<div class="box empty">Todavía no hay nombres publicados.</div>`}
+<p class="legend">El plantel completo de 2027 todavía no se publicó: son los nombres conocidos de temporadas recientes.</p>
+${f.menc.length?`<h3 class="fsec">Menciones</h3><ul class="mlist">${f.menc.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+<h3 class="fsec">Fuentes</h3><ul class="src">${f.src.map(k=>FU[k]).filter(Boolean).map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ul>
+<button type="button" class="btn fvote" data-a="vote">Votar a ${esc(m)}</button>
+<div class="fnav"><button type="button" data-go="${prev}">← ${esc(M[prev])}</button><button type="button" data-go="${next}">${esc(M[next])} →</button></div>`;return}
+const idx=M.map((m,i)=>i);
+if(orden=="tit")idx.sort((a,b)=>nT(M[b])-nT(M[a])||M[a].localeCompare(M[b]));
+if(orden=="r26")idx.sort((a,b)=>pos26(M[a])-pos26(M[b])||M[a].localeCompare(M[b]));
+const top=M.map((m,i)=>i).filter(i=>nT(M[i])).sort((a,b)=>nT(M[b])-nT(M[a])),mx=nT(M[top[0]]);
+el.innerHTML=`<h2 class="sec">Las murgas del 2027</h2>
+<div class="seg" id="orden">${[["az","A–Z"],["tit","Títulos"],["r26","2026"]].map(([k,l])=>`<button type="button" data-o="${k}" aria-pressed="${orden==k}">${l}</button>`).join("")}</div>
+<ol class="rank fl">${idx.map(i=>{const m=M[i],f=FICHAS[m]||{},n=nT(m),nuevo=/debutante|vuelve/i.exec(f.llega||"");
+return `<li><button type="button" class="it" data-f="${i}"><span class="tc${n?"":" z"}">${n}</span><span class="mid"><b>${esc(m)}${nuevo?`<span class="tagd">${nuevo[0].toLowerCase()=="debutante"?"debuta":"vuelve"}</span>`:""}</b><small>${esc(corto(m))}${n?` · ${n} título${n==1?"":"s"}`:""}</small></span><span class="go">›</span></button></li>`}).join("")}</ol>
+<p class="legend">El número es la cantidad de primeros premios en el concurso oficial. Tocá una murga para ver su ficha.</p>
+<h2 class="sec">Palmarés de las que salen</h2>
+<div class="palm">${top.map(i=>`<button type="button" data-f="${i}"><span>${esc(M[i])}</span><i style="width:${nT(M[i])/mx*100}%"></i><b>${nT(M[i])}</b></button>`).join("")}</div>
+<p class="legend">Incluye primeros premios compartidos. Fuente: lista de ganadores de DAECPU.</p>`};
+$("v-murgas").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+if(b.dataset.o){orden=b.dataset.o;murgasView();return}
+if(b.dataset.f!=null){ficha=+b.dataset.f;murgasView();window.scrollTo(0,0);return}
+if(b.dataset.go!=null){ficha=+b.dataset.go;murgasView();window.scrollTo(0,0);return}
+if(b.dataset.a=="back"){ficha=null;murgasView();window.scrollTo(0,0);return}
+if(b.dataset.a=="vote"){murga=ficha;view="votar";loadEditor();render();window.scrollTo(0,0);centerChip()}};
+$("fichaBtn").onclick=()=>{ficha=murga;view="murgas";render();window.scrollTo(0,0)};
+$("otrosSel").onclick=e=>{const b=e.target.closest("button");if(!b)return;otro=b.dataset.p;render()};
+$("v-mios").onclick=e=>{const t=e.target.closest("button.it");if(!t)return;murga=+t.dataset.m;rueda=t.dataset.r;view="votar";loadEditor();render();window.scrollTo(0,0);centerChip()};
+
+show();
+
+/* datos compartidos */
+const st=$("status");st.textContent="Conectando…";
+const timer=setTimeout(()=>{st.textContent="No se pueden cargar los votos todavía. Revisá la conexión."},10000);
+(async()=>{db=await window.claude?.use?.("db");
+if(!db){clearTimeout(timer);st.textContent="Esta vista no puede guardar votos: abrí la app desde su enlace en Claude, con tu cuenta.";return}
+db.collection("votos").onSnapshot(snap=>{const o={};snap.docs.forEach(d=>{if(d.exists)o[d.id]=d.data()});votes=o;
+if(!snap.metadata.fromCache){clearTimeout(timer);st.textContent=""}
+if(me&&!dirty&&document.activeElement!==$("com"))loadEditor();render()},
+e=>{clearTimeout(timer);st.textContent="Se perdió la conexión con los votos."})})();
+}
+</script>
+</body>
+</html>

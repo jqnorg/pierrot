@@ -1,0 +1,35 @@
+# Pierrot — reglas para Claude
+
+Pierrot es una app sin fines de lucro para puntuar murgas del Carnaval de Montevideo entre amigos. La hacen dos personas, cada una con su propio Claude sobre este repo.
+
+## Forma de trabajo
+
+- Nunca hagas commits en `main`. Creá una rama con nombre descriptivo en español (`fichas-la-justa`, `backend-supabase`) y abrí un pull request al terminar.
+- Antes de empezar, traé lo último de `main`.
+- Un pull request = un tema. Describí en el PR qué cambió y cómo probarlo.
+- No borres trabajo del otro sin que la persona con la que hablás lo pida explícitamente.
+
+## Idioma y tono
+
+- Todo en español rioplatense: textos de la app, comentarios, commits, PRs.
+- Voseo ("puntuá", "elegí"), sin "che". Tono de barra de carnaval: cálido, con humor, sin forzar lunfardo.
+- Vocabulario de murga sin explicar de más: saludo, cuplé, popurrí, retirada, tablado, coro, batería, Liguilla, Prueba de Admisión.
+
+## Datos de murgas (`app/fichas.js`)
+
+- Ningún dato sin fuente. Cada ficha lista sus fuentes en `src`, con claves de `FU`.
+- No inventes integrantes, años ni puntajes. Si algo no se sabe, se dice que no se sabe.
+- Cuando las fuentes no coinciden, se muestran las dos versiones (ver fundación de Patos Cabreros).
+- Los planteles 2027 no están publicados: los nombres son de temporadas recientes y la app lo aclara.
+- Títulos: `"1989c"` = primer premio compartido. Fuente base: lista de ganadores de DAECPU.
+
+## Diseño
+
+- La app se usa casi siempre en el celular: diseñá primero para 375 px de ancho, después para escritorio.
+- Seguí la marca de `brand/README.md`: colores, tipografías (Bowlby One + Archivo) y uso del logo. No inventes colores nuevos sin agregarlos ahí.
+- Áreas táctiles de 44 px como mínimo. Contraste de texto 4.5:1.
+- El logo no se redibuja a mano: se usa lo que está en `brand/logo/` o se regenera con `brand/herramientas/`.
+
+## Reglas del concurso que usa la app
+
+Puntajes de 1 a 24 por sub-rubro (la app permite 0 como "sin puntuar"). Pesos efectivos, siguiendo el reglamento DAECPU 2026: Voces y arreglos ×8, Musicalidad ×4, Textos ×8, Interpretación ×4, Puesta en escena ×2, Acción escénica ×2, Vestuario ×2, Maquillaje ×1, Visión global ×14. Máximo 1080 por rueda. Ruedas: 1ª, 2ª y Liguilla.

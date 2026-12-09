@@ -1,0 +1,9 @@
+{
+  "name": "pierrot-marca",
+  "private": true,
+  "description": "Tipografías para generar los logos de Pierrot",
+  "dependencies": {
+    "@fontsource/archivo": "5.3.1",
+    "@fontsource/bowlby-one": "5.3.1"
+  }
+}
