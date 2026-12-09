@@ -1,0 +1,13 @@
+// Cloudflare Workers: publica la carpeta app/ como sitio estático.
+// main → producción; cada rama o pull request → una versión de prueba con su propia dirección.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pierrot",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./app",
+    "not_found_handling": "single-page-application"
+  },
+  "workers_dev": true,
+  "preview_urls": true
+}
