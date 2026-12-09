@@ -2,22 +2,16 @@
 
 Hoy Pierrot es una página que vive como artifact de Claude. Para estar en App Store y Google Play faltan estas etapas, en este orden.
 
-## 1. Backend propio
+## 1. Backend propio ✅
 
-Los votos hoy se guardan en la base de datos del artifact (`window.claude`), que solo existe dentro de Claude. Hay que reemplazarla por un servicio propio. Propuesta: **Supabase** (base Postgres con tiempo real y cuentas de usuario; el plan gratis alcanza de sobra).
+Hecho: Supabase con perfiles, grupos, integrantes y votos, reglas de acceso y tiempo real (`supabase/migrations/`).
 
-- Tabla `votos` con la misma forma que hoy: persona, rueda, murga, puntajes por rubro, comentario.
-- Suscripción en tiempo real para que el ranking se actualice solo, como ahora.
-- Reglas de acceso: cada uno escribe solo sus votos.
+## 2. Cuentas y grupos
 
-## 2. Barras y cuentas
-
-Hoy la lista de amigos está fija en el código. En una app pública cada grupo necesita su propia barra:
-
-- Entrar con Apple, Google o un enlace por mail.
-- Crear una barra y compartir un código o enlace de invitación.
-- Cada barra ve solo sus votos.
-- Borrar la cuenta desde la app (Apple lo exige si hay cuentas).
+- ✅ Entrar con Google (falta activarlo: [configurar-login.md](configurar-login.md)).
+- ✅ Crear un grupo, compartir código o enlace, unirse, cambiar de grupo, salir.
+- ⬜ Borrar la cuenta desde la app (Apple lo exige si hay cuentas).
+- ⬜ En iOS, Apple pide ofrecer también «Iniciar sesión con Apple» cuando la app tiene login con Google. Hay que sumarlo antes de mandarla al App Store.
 
 ## 3. App instalable
 
