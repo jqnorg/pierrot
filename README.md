@@ -4,6 +4,8 @@
 
 App para vivir el concurso de murgas del Carnaval de Montevideo con tu barra: cada uno puntúa las murgas como si fuera jurado, rubro por rubro y del 1 al 24, y la app arma tu ranking, el de los demás y el general. Además tiene una ficha de cada murga del concurso 2027: títulos, resultados recientes, historia, gente y fuentes.
 
+Se entra con Google, cada uno crea o se une a un grupo (su barra) con un código de seis letras, y los votos se ven en vivo entre los integrantes.
+
 Es un proyecto sin fines de lucro.
 
 ## Qué hay en el repo
@@ -14,18 +16,24 @@ app/            La app web (una sola página, pensada 100% para celular)
   fichas.js     Datos de las 20 murgas del 2027 y sus fuentes
   img/          Logo e íconos que usa la app (copias de brand/logo)
   manifest.webmanifest  Nombre, colores e ícono para instalarla en el celular
+  config.js     Dirección y clave publicable de Supabase
+supabase/
+  migrations/   La base de datos: perfiles, grupos, integrantes, votos y sus reglas de acceso
 brand/          La marca
   README.md     Manual de marca: concepto, colores, tipografías, voz, uso del logo
   logo/         Logo, wordmark, íconos de app (SVG y PNG)
   herramientas/ Scripts que generan los logos
 docs/
-  hoja-de-ruta.md  Qué falta para publicar en App Store y Google Play
+  hoja-de-ruta.md       Qué falta para publicar en App Store y Google Play
+  configurar-login.md   Pasos para activar el ingreso con Google y publicar la web
 CLAUDE.md       Reglas para Claude (lo lee el Claude de cada uno al trabajar acá)
 ```
 
 ## Probar la app
 
-Abrí `app/index.html` en el navegador. Ojo: hoy los votos se guardan con la base de datos de los artifacts de Claude (`window.claude`), así que fuera de Claude la app abre pero no guarda. Reemplazar eso por un backend propio es el primer paso de la [hoja de ruta](docs/hoja-de-ruta.md).
+Los datos viven en Supabase (proyecto **pierrot**). Para que el ingreso con Google funcione, la app tiene que estar publicada en una dirección web y Google tiene que estar activado en Supabase: los pasos están en [docs/configurar-login.md](docs/configurar-login.md). Abriendo `app/index.html` directo desde la compu se ve la bienvenida, pero no se puede entrar.
+
+Los cambios a la base se hacen siempre con una migración nueva en `supabase/migrations/`, nunca a mano en el panel.
 
 ## Cómo trabajamos de a dos
 
