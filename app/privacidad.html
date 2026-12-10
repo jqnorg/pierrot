@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Privacidad · Pierrot</title>
+<meta name="description" content="Qué datos guarda Pierrot y cómo borrarlos.">
+<link rel="icon" href="img/pierrot-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Bowlby+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f0,#170a0e);--ink:light-dark(#1b1114,#f6ecdf);--soft:light-dark(#6d5a5f,#c9b4ae);--line:light-dark(#e8ddd2,#3d2229);--red:#c8102e;--red-txt:light-dark(#c8102e,#ff7083)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Archivo,system-ui,sans-serif}
+header{background:var(--red);padding:22px 20px 26px}
+header a{display:inline-block}
+header img{height:40px;width:auto;display:block}
+main{max-width:680px;margin:0 auto;padding:24px 20px 60px}
+h1{font:400 clamp(30px,8vw,44px)/1.05 "Bowlby One",Impact,sans-serif;margin:0 0 6px}
+h2{font:400 22px/1.2 "Bowlby One",Impact,sans-serif;margin:30px 0 8px}
+.fecha{color:var(--soft);font-size:14px;margin:0 0 18px}
+p,li{margin:0 0 10px}
+ul{padding-left:1.2em}
+a{color:var(--red-txt);font-weight:700}
+.nota{border:2px dashed var(--line);border-radius:14px;padding:12px 14px;color:var(--soft)}
+</style>
+</head>
+<body>
+<header><a href="./"><img src="img/pierrot-wordmark-white.svg" alt="Pierrot" width="160" height="57"></a></header>
+<main>
+<h1>Privacidad</h1>
+<p class="fecha">Última actualización: 10 de diciembre de 2026</p>
+
+<p>Pierrot es una app sin fines de lucro para puntuar las murgas del Carnaval de Montevideo con tu barra. No tiene publicidad, no te rastrea y no vende ni comparte tus datos con nadie.</p>
+
+<h2>Qué guardamos</h2>
+<ul>
+<li><b>Tu cuenta.</b> Entrás con Google. El sistema de cuentas (Supabase Auth) guarda tu mail y los datos básicos que manda Google para reconocerte cuando volvés. Pierrot no los muestra a nadie ni los usa para otra cosa.</li>
+<li><b>Tu nombre de usuario.</b> Lo elegís vos. Es lo único tuyo que ven los demás integrantes de tus grupos.</li>
+<li><b>Tus grupos.</b> El nombre de cada grupo, su código de invitación y quiénes lo integran.</li>
+<li><b>Tus votos.</b> Las notas por rubro y los comentarios que guardás de cada murga. Los ven solo los integrantes del grupo en el que votaste.</li>
+</ul>
+
+<h2>Qué no hacemos</h2>
+<ul>
+<li>No mostramos tu nombre real, tu mail ni tu foto de Google.</li>
+<li>No usamos publicidad ni herramientas de rastreo.</li>
+<li>No vendemos, alquilamos ni compartimos tus datos.</li>
+</ul>
+
+<h2>Dónde están</h2>
+<p>Los datos se guardan en Supabase, en servidores de São Paulo (Brasil). La página la sirve Cloudflare.</p>
+
+<h2>Cómo borrarlos</h2>
+<p>En la app: «Grupo» → «Borrar mi cuenta». Se borran tu cuenta, tu usuario y tus votos, en el momento y para siempre. Los grupos que creaste no se pierden para los demás: quedan a cargo de quien esté hace más tiempo (y si no queda nadie, se borran). Si salís de un grupo, se borran tus votos de ese grupo.</p>
+
+<h2>Contacto</h2>
+<p class="nota">[Falta el mail de contacto: las tiendas piden uno.]</p>
+</main>
+</body>
+</html>

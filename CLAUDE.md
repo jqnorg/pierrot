@@ -30,6 +30,11 @@ Pierrot es una app sin fines de lucro para puntuar murgas del Carnaval de Montev
 - Áreas táctiles de 44 px como mínimo. Contraste de texto 4.5:1.
 - El logo no se redibuja a mano: se usa lo que está en `brand/logo/` o se regenera con `brand/herramientas/`.
 
+## Usuarios y privacidad
+
+- En la app cada uno se ve solo por su nombre de usuario (`perfiles.usuario`, único sin distinguir mayúsculas). No guardes ni muestres el nombre, la foto ni el mail de Google.
+- Sin publicidad ni rastreo: no agregues analíticas ni SDKs de terceros sin que el dueño lo pida. Si cambia lo que se guarda, actualizá `app/privacidad.html`.
+
 ## Reglas del concurso que usa la app
 
 Puntajes de 1 a 24 por sub-rubro (la app permite 0 como "sin puntuar"). Pesos efectivos, siguiendo el reglamento DAECPU 2026: Voces y arreglos ×8, Musicalidad ×4, Textos ×8, Interpretación ×4, Puesta en escena ×2, Acción escénica ×2, Vestuario ×2, Maquillaje ×1, Visión global ×14. Máximo 1080 por rueda. Ruedas: 1ª, 2ª y Liguilla.
