@@ -71,7 +71,8 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
 .gbtn svg{width:22px;height:22px;flex:none}
 .gbtn:active{transform:scale(.98)}
 .gbtn[disabled]{opacity:.6}
-.fine{margin:0;text-align:center;font-size:13.5px;color:var(--soft)}
+.fine{margin:0;text-align:center;font-size:13.5px;color:var(--soft);line-height:1.45}
+.fine a{color:var(--red-txt);font-weight:700}
 .msg{margin:0;font-size:15px;font-weight:600;color:var(--red-txt)}
 .msg:empty{display:none}
 .msg.ok{color:var(--teal)}
@@ -112,6 +113,10 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
 .lista b{display:block;font-size:17px;overflow-wrap:anywhere}
 .lista small{color:var(--soft);font-size:13.5px}
 .lista .aca{font-size:12px;font-weight:800;background:var(--ink);color:var(--bg);border-radius:6px;padding:2px 7px}
+.hero.elegir{display:grid;place-items:center;margin:4px 0 8px}
+.bajada{margin:0 0 12px;color:var(--soft);font-size:16px;line-height:1.4}
+.fine.izq{text-align:left;margin-top:8px}
+.pie a.link{display:inline-flex;align-items:center}
 .pie{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 22px;margin-top:28px}
 </style>
 <main class="wrap">
@@ -125,12 +130,20 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
   <div class="dots" id="dots"><button type="button" aria-label="Paso 1" aria-current="true"></button><button type="button" aria-label="Paso 2"></button><button type="button" aria-label="Paso 3"></button></div>
   <button class="gbtn" id="google" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Continuar con Google</button>
   <p class="msg" id="introMsg" role="status"></p>
-  <p class="fine">Solo usamos tu nombre y tu foto de Google.</p>
+  <p class="fine">Entrás con Google, pero en Pierrot te ven solo por tu nombre de usuario. Sin publicidad ni rastreo. <a href="privacidad.html">Privacidad</a></p>
 </section>
 
+<section class="barra" id="usuario" hidden>
+  <div class="hero elegir"><img src="img/pierrot-icon.svg" alt="" width="96" height="96"></div>
+  <h2 class="sec">Elegí tu nombre de usuario</h2>
+  <p class="bajada">Es como te va a ver tu barra. En carnaval sobran los apodos: usá el tuyo.</p>
+  <form class="fila" id="usuarioForm"><input id="usuarioInput" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Nombre de usuario" aria-describedby="usuarioAyuda" required><button class="btn rojo" type="submit">Listo</button></form>
+  <p class="fine izq" id="usuarioAyuda">De 3 a 20 letras o números. Vale el punto y el guion bajo; espacios no.</p>
+  <p class="msg" id="usuarioMsg" role="status"></p>
+</section>
 <section class="barra" id="barra" hidden>
   <div class="yo" id="yo"></div>
-  <form class="fila" id="nombreForm" hidden><input id="nombreInput" maxlength="40" autocomplete="nickname" aria-label="Tu nombre en la barra"><button class="btn rojo" type="submit">Guardar</button></form>
+  <form class="fila" id="nombreForm" hidden><input id="nombreInput" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Tu nombre de usuario"><button class="btn rojo" type="submit">Guardar</button></form>
   <div id="invitacion"></div>
   <div id="grupoActual"></div>
   <div class="bloque" id="bloqueGrupos" hidden><h2 class="sec">Tus grupos</h2><ul class="lista" id="misGrupos"></ul></div>
@@ -139,7 +152,7 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
   <div class="bloque"><h2 class="sec">Unirme con un código</h2><p>¿Ya te pasaron un código de seis letras? Ponelo acá.</p>
     <form class="fila" id="unirForm"><input id="unirCodigo" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABC234" aria-label="Código del grupo" required><button class="btn borde" type="submit">Unirme</button></form></div>
   <p class="msg" id="barraMsg" role="status"></p>
-  <div class="pie"><button type="button" class="link" data-a="salir" id="salirGrupo" hidden>Salir de este grupo</button><button type="button" class="link" id="salirCuenta">Cerrar sesión</button></div>
+  <div class="pie"><button type="button" class="link" data-a="salir" id="salirGrupo" hidden>Salir de este grupo</button><button type="button" class="link" id="salirCuenta">Cerrar sesión</button><button type="button" class="link" id="borrarCuenta">Borrar mi cuenta</button><a class="link" href="privacidad.html">Privacidad</a></div>
 </section>
 
 <style>
@@ -364,7 +377,7 @@ details>summary::-webkit-details-marker{display:none}
 <script>
 {
 let P=[];            /* ids de los integrantes del grupo actual */
-let NM={},FOTO={};   /* nombre y foto de cada integrante */
+let NM={};   /* usuario de cada integrante: es lo único que se ve de cada uno */
 const nm=id=>NM[id]||"Alguien";
 const M=["Agarrate Catalina","Araca la Cana","Asaltantes con Patente","Cayó la Cabra","Doña Bastarda","Falta y Resto","Jardín del Pueblo","La Farola de Treinta y Tres","La Gran Muñeca","La Justa","La Margarita","La Mojigata","La Nueva Milonga","La Reina de la Teja","La Trasnochada","Los Diablos Verdes","Patos Cabreros","Queso Magro","Sorda de un Oído","Un Título Viejo"];
 const R=[["r1","1ª rueda"],["r2","2ª rueda"],["lig","Liguilla"]];
@@ -407,7 +420,7 @@ const puntaje=n=>Array.isArray(n)&&n.length==9&&n.every(x=>typeof x=="number")?n
 const prom=n=>{const v=(Array.isArray(n)?n:[]).filter(x=>typeof x=="number");return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
 
 /* pantallas */
-const show=()=>{["intro","barra"].forEach(k=>$(k).hidden=pantalla!=k);$("app").hidden=pantalla!="app";$("who").hidden=pantalla!="app";
+const show=()=>{["intro","barra","usuario"].forEach(k=>$(k).hidden=pantalla!=k);$("app").hidden=pantalla!="app";$("who").hidden=pantalla!="app";
 document.body.dataset.pantalla=pantalla;
 if(pantalla=="app"){$("whoName").textContent=grupo.nombre;loadEditor();render()}
 if(pantalla=="barra")renderBarra()};
@@ -591,6 +604,9 @@ const alSesion=async session=>{
   grupo=null;P=[];votes={};
   if(!user){pantalla="intro";$("google").disabled=false;show();return}
   await cargarPerfiles([me]);
+  if(!NM[me]){pantalla="usuario";show();sugerirUsuario();return}
+  await seguir()};
+const seguir=async()=>{
   await cargarGrupos();
   const cod=LS.get("pierrot.invitacion");
   if(cod){LS.set("pierrot.invitacion",null);await verInvitacion(cod)}
@@ -600,8 +616,8 @@ const alSesion=async session=>{
   if(g)await entrar(g);else{pantalla="barra";show()}};
 
 const cargarPerfiles=async ids=>{if(!ids.length)return;
-  const {data}=await sb.from("perfiles").select("id,nombre,avatar_url").in("id",ids);
-  (data||[]).forEach(p=>{NM[p.id]=p.nombre;FOTO[p.id]=p.avatar_url})};
+  const {data}=await sb.from("perfiles").select("id,usuario").in("id",ids);
+  (data||[]).forEach(p=>{if(p.usuario)NM[p.id]=p.usuario})};
 
 const cargarGrupos=async()=>{
   const {data,error}=await sb.from("miembros").select("rol,grupos(id,nombre,codigo,creado_por)").eq("user_id",me);
@@ -659,7 +675,7 @@ const ini=t=>esc((t||"?").trim().charAt(0).toUpperCase());
 const enlace=g=>`${location.origin}${location.pathname}?unirse=${g.codigo}`;
 const renderBarra=()=>{
   const yo=nm(me);
-  $("yo").innerHTML=`${FOTO[me]?`<img src="${esc(FOTO[me])}" alt="" referrerpolicy="no-referrer">`:`<span class="ini">${ini(yo)}</span>`}<div><small>Tu nombre en la barra</small><b>${esc(yo)}</b></div><button type="button" class="link" id="yoEditar">Cambiar</button>`;
+  $("yo").innerHTML=`<span class="ini">${ini(yo)}</span><div><small>Tu usuario</small><b>@${esc(yo)}</b></div><button type="button" class="link" id="yoEditar">Cambiar</button>`;
   $("nombreForm").hidden=!editandoNombre;
   const inv=invitacion&&!invitacion.ya_estoy?invitacion:null;
   $("invitacion").innerHTML=inv?`<div class="inv"><small>Te invitaron a</small><h2>${esc(inv.nombre)}</h2><p>${inv.n} integrante${inv.n==1?"":"s"} · código ${esc(inv.codigo)}</p><div class="acc"><button type="button" class="btn rojo" data-a="aceptar">Unirme</button><button type="button" class="btn borde" data-a="rechazar">Ahora no</button></div></div>`:"";
@@ -692,9 +708,8 @@ $("barra").addEventListener("click",async e=>{const b=e.target.closest("button")
     if(error){msg("barraMsg",errTxt(error));return}
     if(canal){sb.removeChannel(canal);canal=null}LS.set("pierrot.grupo",null);msg("barraMsg","Saliste de «"+grupo.nombre+"».",true);grupo=null;P=[];votes={};await cargarGrupos();renderBarra();return}});
 
-$("nombreForm").onsubmit=async e=>{e.preventDefault();const v=$("nombreInput").value.trim().slice(0,40);if(!v)return;
-  const {error}=await sb.from("perfiles").update({nombre:v}).eq("id",me);
-  if(error){msg("barraMsg",errTxt(error));return}NM[me]=v;editandoNombre=false;msg("barraMsg","Listo, ahora te ven como "+v+".",true);renderBarra()};
+$("nombreForm").onsubmit=async e=>{e.preventDefault();const v=$("nombreInput").value.trim();const r=await guardarUsuario(v);
+  if(r!==true){msg("barraMsg",r);return}editandoNombre=false;msg("barraMsg","Listo, ahora sos @"+v+".",true);renderBarra()};
 
 $("crearForm").onsubmit=async e=>{e.preventDefault();const n=$("crearNombre").value.trim();if(!n)return;
   const btn=e.submitter||$("crearForm").querySelector("button");btn.disabled=true;
@@ -710,6 +725,26 @@ $("unirForm").onsubmit=async e=>{e.preventDefault();const c=$("unirCodigo").valu
   if(error){msg("barraMsg",errTxt(error));return}
   $("unirCodigo").value="";msg("barraMsg","");await cargarGrupos();recienCreado=false;await entrar(grupos.find(g=>g.id==data.id)||data)};
 
+$("borrarCuenta").onclick=async()=>{if(!confirm("¿Borrar tu cuenta de Pierrot? Se borran tu usuario y tus votos. Los grupos que creaste quedan a cargo de quien esté hace más tiempo. No se puede deshacer."))return;
+  const {error}=await sb.rpc("borrar_mi_cuenta");if(error){msg("barraMsg",errTxt(error));return}
+  LS.set("pierrot.grupo",null);await sb.auth.signOut();alSesion(null)};
+/* nombre de usuario */
+const RE_USUARIO=/^[A-Za-z0-9ÁÉÍÓÚÜÑáéíóúüñ._]{3,20}$/;
+const guardarUsuario=async v=>{if(!RE_USUARIO.test(v))return "Tiene que tener de 3 a 20 letras o números (punto y guion bajo valen; espacios no).";
+  const {error}=await sb.from("perfiles").update({usuario:v}).eq("id",me);
+  if(error)return error.code=="23505"||/unico|duplicate/.test(error.message||"")?"Ese usuario ya lo tiene otro. Probá con otro.":errTxt(error);
+  NM[me]=v;return true};
+const sugerirUsuario=()=>{const md=user&&user.user_metadata||{},base=(md.given_name||md.full_name||md.name||"").split(" ")[0]||"";
+  const s=base.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9._]/g,"").toLowerCase().slice(0,16);
+  $("usuarioInput").value=s.length>=3?s:"";chequear()};
+let tChequeo=null;
+const chequear=()=>{clearTimeout(tChequeo);const v=$("usuarioInput").value.trim();msg("usuarioMsg","");if(!v)return;
+  if(!RE_USUARIO.test(v)){msg("usuarioMsg",v.length<3?"":"Solo letras, números, punto y guion bajo.");return}
+  tChequeo=setTimeout(async()=>{const {data}=await sb.rpc("usuario_disponible",{p_usuario:v});if($("usuarioInput").value.trim()!==v)return;
+    data?msg("usuarioMsg","@"+v+" está libre.",true):msg("usuarioMsg","@"+v+" ya lo tiene otro.")},350)};
+$("usuarioInput").addEventListener("input",chequear);
+$("usuarioForm").onsubmit=async e=>{e.preventDefault();const v=$("usuarioInput").value.trim(),b=e.submitter||$("usuarioForm").querySelector("button");b.disabled=true;
+  const r=await guardarUsuario(v);b.disabled=false;if(r!==true){msg("usuarioMsg",r);return}await seguir()};
 $("salirCuenta").onclick=async()=>{LS.set("pierrot.grupo",null);await sb.auth.signOut();alSesion(null)};
 
 /* arranque */
