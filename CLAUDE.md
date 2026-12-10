@@ -38,5 +38,6 @@ Puntajes de 1 a 24 por sub-rubro (la app permite 0 como "sin puntuar"). Pesos ef
 
 - Solo se puntúan murgas que ya salieron: desde las 20:00 (hora de Montevideo) de la noche en que actúan y durante 24 horas. Antes y después, el voto queda de solo lectura.
 - La regla vive en la base (`privado.voto_abierto`, usada por las reglas de acceso de `votos`) y la app la repite para mostrarla. Si se cambia la hora o la duración, hay que cambiar las dos: la migración y las constantes `APERTURA` y `VENTANA_H` de `app/index.html`.
-- El calendario está en la tabla `fixture` (rueda, murga, noche, orden). Cuando DAECPU publique la segunda rueda o la Liguilla, o se pase una noche por lluvia, se carga o corrige con una migración nueva en `supabase/migrations/`, citando la fuente en un comentario. Los nombres de murga tienen que ser idénticos a los de `app/fichas.js`.
-
+- El calendario tiene dos tablas: `etapas` (cada noche: fecha, fecha original, si está suspendida, nota) y `fixture` (qué murga sale en qué etapa y en qué orden). La votación sigue a la etapa: si se mueve o se suspende, se corre sola.
+- Las suspensiones y reprogramaciones se hacen desde la app: «Murgas» → «Calendario» → «Reprogramar» (con la opción de correr también las etapas siguientes). Solo pueden los mails de `privado.editores`; hoy, jqnorg@gmail.com. Sumar o sacar editores solo a pedido explícito del dueño del proyecto, con una migración.
+- Cuando DAECPU publique la segunda rueda o la Liguilla, se cargan sus etapas y su fixture con una migración nueva en `supabase/migrations/`, citando la fuente en un comentario. Los nombres de murga tienen que ser idénticos a los de `app/fichas.js`.

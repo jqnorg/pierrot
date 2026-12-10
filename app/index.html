@@ -332,6 +332,26 @@ details>summary::-webkit-details-marker{display:none}
 .fnav button{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:12px 10px;font-weight:700;font-size:14px;min-height:50px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fvote{width:100%;margin-top:16px;background:var(--red);color:#fff}
 .legend{font-size:13px;color:var(--soft);margin:8px 0 0}
+#subM{margin-bottom:4px}
+.cal{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cal li{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 14px}
+.cal li.abierta{border-color:var(--teal)}
+.cal li.suspendida{border-style:dashed}
+.cal li.cerrada b,.cal li.cerrada .mm{color:var(--soft)}
+.cal .ch{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.cal .en{font-size:12.5px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
+.cal b{font-size:16.5px}
+.cal .mm{margin:4px 0 0;font-size:15px}
+.cal .antes{display:block;color:var(--soft);font-size:13.5px;margin-top:2px}
+.tg{font-size:12px;font-weight:800;border-radius:6px;padding:2px 7px}
+.tg.sus{background:var(--ink);color:var(--bg)}
+.tg.ab{background:var(--teal);color:var(--bg)}
+.tg.mov{background:var(--bulb);color:#1b1114}
+.fe{display:grid;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.fe label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.fe .chk{display:flex;align-items:center;gap:10px;min-height:44px}
+.fe .chk input{width:22px;height:22px;accent-color:var(--red)}
+.fe .acc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 </style>
 <section id="v-murgas" hidden></section>
 <p class="note" style="margin:24px 0">Pesos de cada rubro iguales a los del concurso oficial (reglamento 2026): máximo 1080 por rueda.</p>
@@ -368,17 +388,19 @@ const roTop=new ResizeObserver(drawTop);roTop.observe($("bulbs"));
 
 const vid=(p,r,m)=>`${slug(p)}~${r}~${slug(M[m])}`;
 /* calendario: cada murga se puntúa desde las 20:00 de la noche en que sale y durante 24 horas (la base aplica la misma regla) */
-let FX={r1:{},r2:{},lig:{}};
+let FX={r1:{},r2:{},lig:{}},ET={r1:{},r2:{},lig:{}},soyEditor=false,subM="fichas",editEtapa=null;
 const APERTURA="20:00",VENTANA_H=24,TZ="America/Montevideo";
 const ahora=()=>window.__AHORA?new Date(window.__AHORA):new Date();
-const ventana=(r,m)=>{const f=FX[r]&&FX[r][M[m]];if(!f)return{estado:"sin"};
-  const abre=new Date(`${f.noche}T${APERTURA}:00-03:00`),cierra=new Date(abre.getTime()+VENTANA_H*36e5),t=ahora();
-  return{estado:t<abre?"proxima":t<cierra?"abierta":"cerrada",abre,cierra,orden:f.orden}};
+const aFecha=d=>new Date(`${d}T${APERTURA}:00-03:00`);
+const ventanaEtapa=(r,n)=>{const e=ET[r]&&ET[r][n];if(!e)return{estado:"sin"};
+  const abre=aFecha(e.noche),cierra=new Date(abre.getTime()+VENTANA_H*36e5),t=ahora(),movida=e.noche!=e.noche_original;
+  return{estado:e.suspendida?"suspendida":t<abre?"proxima":t<cierra?"abierta":"cerrada",abre,cierra,original:aFecha(e.noche_original),movida,nota:e.nota||"",etapa:n}};
+const ventana=(r,m)=>{const f=FX[r]&&FX[r][M[m]];if(!f)return{estado:"sin"};return{...ventanaEtapa(r,f.etapa),orden:f.orden}};
 const diaLargo=d=>d.toLocaleDateString("es-UY",{weekday:"long",day:"numeric",month:"long",timeZone:TZ}).replace(",","");
 const diaCorto=d=>d.toLocaleDateString("es-UY",{weekday:"short",day:"numeric",timeZone:TZ}).replace(",","").replace(".","");
 const hora=d=>d.toLocaleTimeString("es-UY",{hour:"2-digit",minute:"2-digit",hour12:false,timeZone:TZ});
 const elegirMurga=()=>{const l=M.map((m,i)=>i).filter(i=>FX[rueda][M[i]]),v=i=>ventana(rueda,i);
-  const ab=l.filter(i=>v(i).estado=="abierta").sort((a,b)=>v(a).orden-v(b).orden),pr=l.filter(i=>v(i).estado=="proxima").sort((a,b)=>v(a).abre-v(b).abre||v(a).orden-v(b).orden),ce=l.filter(i=>v(i).estado=="cerrada").sort((a,b)=>v(b).abre-v(a).abre);
+  const ab=l.filter(i=>v(i).estado=="abierta").sort((a,b)=>v(a).orden-v(b).orden),pr=l.filter(i=>v(i).estado=="proxima"||v(i).estado=="suspendida").sort((a,b)=>v(a).abre-v(b).abre||v(a).orden-v(b).orden),ce=l.filter(i=>v(i).estado=="cerrada").sort((a,b)=>v(b).abre-v(a).abre);
   const sin=ab.find(i=>!votes[vid(me,rueda,i)]);murga=sin??ab[0]??pr[0]??ce[0]??0};
 const elegirRueda=()=>{const tiene=r=>M.some((m,i)=>ventana(r,i).estado=="abierta");rueda=["lig","r2","r1"].find(tiene)||["lig","r2","r1"].find(r=>Object.keys(FX[r]).length&&M.some((m,i)=>ventana(r,i).estado=="cerrada"))||"r1"};
 const puntaje=n=>Array.isArray(n)&&n.length==9&&n.every(x=>typeof x=="number")?n.reduce((a,x,i)=>a+x*S[i][2],0):null;
@@ -449,14 +471,14 @@ document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-select
 ["votar","mios","otros","general","murgas"].forEach(v=>$("v-"+v).hidden=v!=view);
 document.querySelectorAll("#ruedas button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.r==rueda));
 {const hecho=i=>!!votes[vid(me,rueda,i)],v=i=>ventana(rueda,i),l=M.map((m,i)=>i).filter(i=>FX[rueda][M[i]]);
-const ab=l.filter(i=>v(i).estado=="abierta").sort((a,b)=>v(a).orden-v(b).orden),pr=l.filter(i=>v(i).estado=="proxima").sort((a,b)=>v(a).abre-v(b).abre||v(a).orden-v(b).orden),ce=l.filter(i=>v(i).estado=="cerrada").sort((a,b)=>v(b).abre-v(a).abre||v(a).orden-v(b).orden);
+const ab=l.filter(i=>v(i).estado=="abierta").sort((a,b)=>v(a).orden-v(b).orden),pr=l.filter(i=>v(i).estado=="proxima"||v(i).estado=="suspendida").sort((a,b)=>v(a).abre-v(b).abre||v(a).orden-v(b).orden),ce=l.filter(i=>v(i).estado=="cerrada").sort((a,b)=>v(b).abre-v(a).abre||v(a).orden-v(b).orden);
 const sep=t=>`<span class="sep" aria-hidden="true">${t}</span>`,chip=(i,x)=>`<button type="button" data-m="${i}" aria-pressed="${i==murga}" class="${hecho(i)?"done ":""}${v(i).estado}">${esc(M[i])}${x?`<small>${x}</small>`:""}</button>`;
-$("murgas").innerHTML=(ab.length?sep("Para puntuar")+ab.map(i=>chip(i)).join(""):"")+(pr.length?sep("Próximas")+pr.map(i=>chip(i,diaCorto(v(i).abre))).join(""):"")+(ce.length?sep("Cerradas")+ce.map(i=>chip(i)).join(""):"");
+$("murgas").innerHTML=(ab.length?sep("Para puntuar")+ab.map(i=>chip(i)).join(""):"")+(pr.length?sep("Próximas")+pr.map(i=>chip(i,v(i).estado=="suspendida"?"suspendida":diaCorto(v(i).abre))).join(""):"")+(ce.length?sep("Cerradas")+ce.map(i=>chip(i)).join(""):"");
 const nombre=R.find(x=>x[0]==rueda)[1],hay=l.length>0;
 $("sheet").hidden=!hay;$("sinCal").innerHTML=hay?"":vacio(`Todavía no hay calendario de la ${nombre.toLowerCase()}. Se publica cuando termina la rueda anterior; cuando salga, lo cargamos.`);
 const w=ventana(rueda,murga),ro=w.estado!="abierta";
 $("ventana").className="ventana "+(hay?w.estado:"");
-$("ventana").innerHTML=!hay?"":w.estado=="abierta"?`Abierta hasta el <b>${diaLargo(w.cierra)} a las ${hora(w.cierra)}</b>.`:w.estado=="proxima"?`Sale el <b>${diaLargo(w.abre)}</b>. Se puede puntuar desde esa noche a las ${hora(w.abre)} y durante ${VENTANA_H} horas.`:`La votación cerró el ${diaLargo(w.cierra)} a las ${hora(w.cierra)}. ${hecho(murga)?"Tu voto quedó así.":"No llegaste a puntuarla."}`;
+$("ventana").innerHTML=!hay?"":w.estado=="abierta"?`Abierta hasta el <b>${diaLargo(w.cierra)} a las ${hora(w.cierra)}</b>.`:w.estado=="suspendida"?`Se suspendió la noche del ${diaLargo(w.abre)}${w.nota&&w.nota!="Suspendida"?` (${esc(w.nota)})`:""}. Cuando haya fecha nueva aparece acá.`:w.estado=="proxima"?`${w.movida?`Se pasó del ${diaLargo(w.original)} al <b>${diaLargo(w.abre)}</b>.`:`Sale el <b>${diaLargo(w.abre)}</b>.`} Se puede puntuar desde esa noche a las ${hora(w.abre)} y durante ${VENTANA_H} horas.`:`La votación cerró el ${diaLargo(w.cierra)} a las ${hora(w.cierra)}. ${hecho(murga)?"Tu voto quedó así.":"No llegaste a puntuarla."}`;
 $("sheet").classList.toggle("bloq",ro);["com","save","del"].forEach(k=>$(k).disabled=ro);$("rows").querySelectorAll("input,button").forEach(e=>e.disabled=ro)}
 paintEditor();
 const c=calc();
@@ -476,11 +498,31 @@ $("v-general").innerHTML=`<h2 class="sec">Ranking general</h2>`+(rows.length?`<o
 const nT=m=>(FICHAS[m]?.t||[]).length;
 const pos26=m=>{const x=/^(\d+)ª/.exec(FICHAS[m]?.r26||"");return x?+x[1]:99};
 const corto=m=>{const f=FICHAS[m];if(!f)return"";const r=/^\d+ª/.test(f.r26)?`2026: ${f.r26.split(" · ")[0]}`:"2026: no compitió";return r};
+/* calendario por etapas; los editores lo reprograman */
+const formEtapa=(k,e)=>`<form class="fe" data-r="${k}" data-n="${e.numero}"><label>Nueva fecha<input type="date" name="noche" value="${e.noche}" required class="campo"></label>
+<label class="chk"><input type="checkbox" name="correr" checked> Correr también las etapas siguientes</label>
+<label>Nota (opcional)<input name="nota" maxlength="140" class="campo" placeholder="Ej.: pasó por lluvia" value="${esc(e.nota&&e.nota!="Suspendida"?e.nota:"")}"></label>
+<div class="acc"><button class="btn rojo" type="submit">Guardar fecha</button><button class="btn borde" type="button" data-sus="1">Suspender sin fecha</button></div>
+<div class="pie" style="margin-top:0"><button type="button" class="link" data-cancel="1">Cancelar</button></div><p class="msg" id="feMsg" role="status"></p></form>`;
+const calendarioHTML=()=>{const rs=R.filter(([k])=>Object.keys(ET[k]).length);
+  if(!rs.length)return vacio("Todavía no hay calendario cargado.");
+  return rs.map(([k,l])=>`<h2 class="sec">${l}</h2><ol class="cal">${Object.values(ET[k]).sort((a,b)=>a.numero-b.numero).map(e=>{const w=ventanaEtapa(k,e.numero),ms=M.map((m,i)=>i).filter(i=>FX[k][M[i]]&&FX[k][M[i]].etapa==e.numero).sort((a,b)=>FX[k][M[a]].orden-FX[k][M[b]].orden);
+    const tag=w.estado=="suspendida"?`<span class="tg sus">Suspendida</span>`:w.estado=="abierta"?`<span class="tg ab">Se puntúa ahora</span>`:w.movida?`<span class="tg mov">Reprogramada</span>`:"";
+    const ed=editEtapa&&editEtapa.r==k&&editEtapa.n==e.numero;
+    return `<li class="${w.estado}"><div class="ch"><span class="en">Etapa ${e.numero}</span><b>${diaLargo(w.abre)}</b>${tag}</div>${w.movida&&w.estado!="suspendida"?`<small class="antes">Antes: ${diaLargo(w.original)}</small>`:""}${e.nota&&e.nota!="Suspendida"?`<small class="antes">${esc(e.nota)}</small>`:""}<p class="mm">${ms.map(i=>esc(M[i])).join(" · ")||"—"}</p>${soyEditor?(ed?formEtapa(k,e):`<button type="button" class="link" data-ed="${k}:${e.numero}">Reprogramar</button>`):""}</li>`}).join("")}</ol>`).join("")
+   +`<p class="legend">${soyEditor?"Los cambios se ven al instante en la app de todos los grupos, y la votación se corre sola.":"Si se suspende una noche, la fecha nueva aparece acá y la votación se corre sola."}</p>`};
+const guardarEtapa=async(f,suspender)=>{const r=f.dataset.r,n=+f.dataset.n,d=new FormData(f);
+  if(suspender&&!confirm("¿Suspender esta etapa sin fecha nueva? Sus murgas no se pueden puntuar hasta que la reprogrames."))return;
+  f.querySelectorAll("button").forEach(b=>b.disabled=true);
+  const {error}=await sb.rpc("reprogramar_etapa",{p_rueda:r,p_numero:n,p_noche:suspender?null:d.get("noche"),p_correr:!suspender&&d.get("correr")=="on",p_nota:(d.get("nota")||"").trim()||null});
+  f.querySelectorAll("button").forEach(b=>b.disabled=false);
+  if(error){$("feMsg").textContent=/sin_permiso/.test(error.message)?"Tu cuenta no puede cambiar el calendario.":errTxt(error);return}
+  editEtapa=null;await cargarFixture();render()};
 const murgasView=()=>{const el=$("v-murgas");
 if(ficha!=null){const m=M[ficha],f=FICHAS[m]||{t:[],hist:[],gente:[],menc:[],src:[]};
 const prev=(ficha+M.length-1)%M.length,next=(ficha+1)%M.length,n=nT(m),sh=f.t.filter(y=>y.endsWith("c")).length;
 el.innerHTML=`<button type="button" class="fback" data-a="back">← Todas las murgas</button>
-<div class="fhead"><h2>${esc(m)}</h2><p>${esc(f.ori||"")}</p>${f.llega?`<span class="ll">2027 · ${esc(f.llega)}</span>`:""}${R.filter(([k])=>FX[k][m]).map(([k,l])=>{const w=ventana(k,ficha);return `<span class="ll sale">${l}: ${w.estado=="proxima"?"sale el ":""}${diaLargo(w.abre)}</span>`}).join("")}</div>
+<div class="fhead"><h2>${esc(m)}</h2><p>${esc(f.ori||"")}</p>${f.llega?`<span class="ll">2027 · ${esc(f.llega)}</span>`:""}${R.filter(([k])=>FX[k][m]).map(([k,l])=>{const w=ventana(k,ficha);return `<span class="ll sale">${l}: ${w.estado=="suspendida"?"noche suspendida":(w.estado=="proxima"?"sale el ":"")+diaLargo(w.abre)}</span>`}).join("")}</div>
 <div class="stats"><div><b>Primeros premios</b><span class="n">${n}</span></div><div><b>Carnaval 2026</b><span>${esc(f.r26||"—")}</span></div><div><b>Carnaval 2025</b><span>${esc(f.r25||"—")}</span></div></div>
 ${n?`<h3 class="fsec">Títulos</h3><div class="yrs">${f.t.map(y=>`<span class="yr${y.endsWith("c")?" sh":""}">${y.replace("c","")}</span>`).join("")}</div>${sh?`<p class="legend">Con borde punteado: primer premio compartido.</p>`:""}`:""}
 <h3 class="fsec">Historia</h3><div class="ftxt">${f.hist.map(p=>`<p>${esc(p)}</p>`).join("")}</div>
@@ -490,11 +532,13 @@ ${f.menc.length?`<h3 class="fsec">Menciones</h3><ul class="mlist">${f.menc.map(x
 <h3 class="fsec">Fuentes</h3><ul class="src">${f.src.map(k=>FU[k]).filter(Boolean).map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ul>
 <button type="button" class="btn fvote" data-a="vote">Votar a ${esc(m)}</button>
 <div class="fnav"><button type="button" data-go="${prev}">← ${esc(M[prev])}</button><button type="button" data-go="${next}">${esc(M[next])} →</button></div>`;return}
+const subSeg=`<div class="seg" id="subM"><button type="button" data-sub="fichas" aria-pressed="${subM=="fichas"}">Fichas</button><button type="button" data-sub="cal" aria-pressed="${subM=="cal"}">Calendario</button></div>`;
+if(subM=="cal"){el.innerHTML=subSeg+calendarioHTML();return}
 const idx=M.map((m,i)=>i);
 if(orden=="tit")idx.sort((a,b)=>nT(M[b])-nT(M[a])||M[a].localeCompare(M[b]));
 if(orden=="r26")idx.sort((a,b)=>pos26(M[a])-pos26(M[b])||M[a].localeCompare(M[b]));
 const top=M.map((m,i)=>i).filter(i=>nT(M[i])).sort((a,b)=>nT(M[b])-nT(M[a])),mx=nT(M[top[0]]);
-el.innerHTML=`<h2 class="sec">Las murgas del 2027</h2>
+el.innerHTML=subSeg+`<h2 class="sec">Las murgas del 2027</h2>
 <div class="seg" id="orden">${[["az","A–Z"],["tit","Títulos"],["r26","2026"]].map(([k,l])=>`<button type="button" data-o="${k}" aria-pressed="${orden==k}">${l}</button>`).join("")}</div>
 <ol class="rank fl">${idx.map(i=>{const m=M[i],f=FICHAS[m]||{},n=nT(m),nuevo=/debutante|vuelve/i.exec(f.llega||"");
 return `<li><button type="button" class="it" data-f="${i}"><span class="tc${n?"":" z"}">${n}</span><span class="mid"><b>${esc(m)}${nuevo?`<span class="tagd">${nuevo[0].toLowerCase()=="debutante"?"debuta":"vuelve"}</span>`:""}</b><small>${esc(corto(m))}${n?` · ${n} título${n==1?"":"s"}`:""}</small></span><span class="go">›</span></button></li>`}).join("")}</ol>
@@ -504,10 +548,15 @@ return `<li><button type="button" class="it" data-f="${i}"><span class="tc${n?""
 <p class="legend">Incluye primeros premios compartidos. Fuente: lista de ganadores de DAECPU.</p>`};
 $("v-murgas").onclick=e=>{const b=e.target.closest("button");if(!b)return;
 if(b.dataset.o){orden=b.dataset.o;murgasView();return}
+if(b.dataset.sub){subM=b.dataset.sub;editEtapa=null;murgasView();return}
+if(b.dataset.ed){const [r,n]=b.dataset.ed.split(":");editEtapa={r,n:+n};murgasView();const f=$("v-murgas").querySelector("form.fe");if(f)f.scrollIntoView({block:"center"});return}
+if(b.dataset.cancel){editEtapa=null;murgasView();return}
+if(b.dataset.sus){guardarEtapa(b.closest("form"),true);return}
 if(b.dataset.f!=null){ficha=+b.dataset.f;murgasView();window.scrollTo(0,0);return}
 if(b.dataset.go!=null){ficha=+b.dataset.go;murgasView();window.scrollTo(0,0);return}
 if(b.dataset.a=="back"){ficha=null;murgasView();window.scrollTo(0,0);return}
 if(b.dataset.a=="vote"){murga=ficha;view="votar";loadEditor();render();window.scrollTo(0,0);centerChip()}};
+$("v-murgas").addEventListener("submit",e=>{const f=e.target.closest("form.fe");if(!f)return;e.preventDefault();guardarEtapa(f,false)});
 $("fichaBtn").onclick=()=>{ficha=murga;view="murgas";render();window.scrollTo(0,0)};
 $("otrosSel").onclick=e=>{const b=e.target.closest("button");if(!b)return;otro=b.dataset.p;render()};
 $("v-mios").onclick=e=>{const t=e.target.closest("button.it");if(!t)return;murga=+t.dataset.m;rueda=t.dataset.r;view="votar";loadEditor();render();window.scrollTo(0,0);centerChip()};
@@ -575,8 +624,9 @@ const cargarIntegrantes=async()=>{
   P=ids.sort((a,b)=>a==me?-1:b==me?1:nm(a).localeCompare(nm(b),"es"));
   const g=grupos.find(x=>x.id==grupo.id);if(g)g.n=P.length};
 
-const cargarFixture=async()=>{const {data}=await sb.from("fixture").select("rueda,murga,noche,orden");
-  const o={r1:{},r2:{},lig:{}};(data||[]).forEach(f=>{if(o[f.rueda])o[f.rueda][f.murga]={noche:f.noche,orden:f.orden}});FX=o};
+const cargarFixture=async()=>{const [{data:fx},{data:et}]=await Promise.all([sb.from("fixture").select("rueda,murga,etapa,orden"),sb.from("etapas").select("rueda,numero,noche,noche_original,suspendida,nota")]);
+  const o={r1:{},r2:{},lig:{}},e={r1:{},r2:{},lig:{}};(fx||[]).forEach(f=>{if(o[f.rueda])o[f.rueda][f.murga]={etapa:f.etapa,orden:f.orden}});(et||[]).forEach(x=>{if(e[x.rueda])e[x.rueda][x.numero]=x});FX=o;ET=e};
+const cargarEditor=async()=>{const {data}=await sb.rpc("soy_editor");soyEditor=data===true};
 setInterval(()=>{if(pantalla=="app"&&!dirty&&document.activeElement!==$("com"))render()},60000);
 const cargarVotos=async()=>{
   const {data,error}=await sb.from("votos").select("user_id,rueda,murga,notas,comentario").eq("grupo_id",grupo.id);
@@ -594,13 +644,14 @@ const suscribir=()=>{
       if(!dirty&&document.activeElement!==$("com"))loadEditor(true);render()})
     .on("postgres_changes",{event:"*",schema:"public",table:"miembros",filter:`grupo_id=eq.${gid}`},async()=>{
       if(!grupo||grupo.id!=gid)return;await cargarIntegrantes();await cargarVotos();render();if(pantalla=="barra")renderBarra()})
+    .on("postgres_changes",{event:"*",schema:"public",table:"etapas"},async()=>{await cargarFixture();render()})
     .subscribe(s=>{if(s=="CHANNEL_ERROR"||s=="TIMED_OUT")st.textContent="Se cortó la conexión en vivo: los cambios de los demás pueden tardar.";if(s=="SUBSCRIBED")st.textContent=""})};
 
 const entrar=async g=>{
   grupo=g;LS.set("pierrot.grupo",g.id);otro=null;
   st.textContent="Cargando la barra…";
   await cargarIntegrantes();await cargarVotos();suscribir();
-  await cargarFixture();elegirRueda();elegirMurga();
+  await Promise.all([cargarFixture(),cargarEditor()]);elegirRueda();elegirMurga();
   pantalla="app";view="mios";show();window.scrollTo(0,0)};
 
 /* pantalla de grupos */
