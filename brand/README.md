@@ -33,6 +33,7 @@ En nuestro Pierrot la lágrima es una **lamparita amarilla**: la luz del tablado
 | Nombre | Hex | Uso |
 | --- | --- | --- |
 | **Telón** | `#C8102E` | Color de marca. Fondos de encabezado, botón principal, el ícono. Texto blanco encima (5.9:1). |
+| **Telón para texto** | `#C8102E` (claro) · `#FF7083` (oscuro) | Enlaces y textos en rojo sobre el fondo. En modo oscuro el Telón no llega a 4.5:1, por eso se aclara (7:1). En CSS: `--red-txt`. |
 | **Lamparita** | `#FFC629` | Acento. La lágrima, títulos ganados, destacados. Texto en Galera encima, nunca blanco. Sobre Telón, solo en tamaños de 24 px o más. |
 | **Albayalde** | `#FFFAF0` | La cara de Pierrot y superficies claras especiales. |
 | **Papel** | `#FBF7F0` | Fondo de la app en modo claro. |

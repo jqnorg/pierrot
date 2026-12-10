@@ -13,10 +13,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* Pierrot — marca en brand/README.md
-   Colores: Telón --red #c8102e · Lamparita --bulb #ffc629 · Galera --ink · Papel/Tablado --bg
+   Colores: Telón --red #c8102e (texto: --red-txt) · Lamparita --bulb #ffc629 · Galera --ink · Papel/Tablado --bg
             Bambalina --soft · Hilo --line · Lentejuela --teal · Albayalde --cara
    Tipos: Bowlby One (carteles, números) + Archivo (todo lo demás) */
-:root{color-scheme:light dark;--bg:light-dark(#fbf7f0,#170a0e);--ink:light-dark(#1b1114,#f6ecdf);--soft:light-dark(#6d5a5f,#c9b4ae);--card:light-dark(#ffffff,#241217);--line:light-dark(#e8ddd2,#3d2229);--red:#c8102e;--bulb:#ffc629;--cara:#fffaf0;--teal:light-dark(#0b6e69,#4fd1c5);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f0,#170a0e);--ink:light-dark(#1b1114,#f6ecdf);--soft:light-dark(#6d5a5f,#c9b4ae);--card:light-dark(#ffffff,#241217);--line:light-dark(#e8ddd2,#3d2229);--red:#c8102e;--red-txt:light-dark(#c8102e,#ff7083);--bulb:#ffc629;--cara:#fffaf0;--teal:light-dark(#0b6e69,#4fd1c5);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-bottom,0px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -40,7 +40,8 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
 .bar h1 img{display:block;height:clamp(30px,8vw,44px);width:auto}
 .who{display:flex;align-items:center;gap:6px;max-width:58%;background:rgba(0,0,0,.22);border-radius:999px;padding:4px 4px 4px 12px;font-weight:600;font-size:14px;white-space:nowrap;flex:none}
 .whoName{overflow:hidden;text-overflow:ellipsis}
-.who button{flex:none;background:#fff;color:var(--red);border:0;border-radius:999px;padding:7px 11px;font-weight:800;font-size:13px}
+.who button{flex:none;position:relative;background:#fff;color:var(--red);border:0;border-radius:999px;padding:8px 12px;font-weight:800;font-size:13.5px}
+.who button::after{content:"";position:absolute;inset:-7px -6px}
 .scallop{display:block;width:100%;height:12px;background:var(--bg)}
 </style>
 <header class="top">
@@ -61,7 +62,7 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
 .slide{scroll-snap-align:center;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px 18px 20px}
 .slide h2{font-size:clamp(25px,7vw,34px);margin-bottom:8px}
 .slide p{margin:0;font-size:16px;color:var(--soft);line-height:1.45}
-.slide em{font-style:normal;color:var(--red);font-weight:800}
+.slide em{font-style:normal;color:var(--red-txt);font-weight:800}
 .dots{display:flex;justify-content:center;gap:8px}
 .dots button{width:10px;height:10px;padding:0;border:0;border-radius:999px;background:var(--line);transition:width .2s}
 .dots button[aria-current=true]{width:26px;background:var(--red)}
@@ -71,7 +72,7 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
 .gbtn:active{transform:scale(.98)}
 .gbtn[disabled]{opacity:.6}
 .fine{margin:0;text-align:center;font-size:13.5px;color:var(--soft)}
-.msg{margin:0;font-size:15px;font-weight:600;color:var(--red)}
+.msg{margin:0;font-size:15px;font-weight:600;color:var(--red-txt)}
 .msg:empty{display:none}
 .msg.ok{color:var(--teal)}
 
@@ -80,10 +81,10 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
 .yo img,.yo .ini{width:48px;height:48px;border-radius:50%;object-fit:cover;background:var(--bulb);display:grid;place-items:center;font:800 20px Archivo,sans-serif;color:#1b1114}
 .yo small{display:block;color:var(--soft);font-size:13px}
 .yo b{display:block;font-size:18px;overflow-wrap:anywhere}
-.link{border:0;background:none;color:var(--red);font-weight:800;font-size:15px;padding:0 2px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.link{border:0;background:none;color:var(--red-txt);font-weight:800;font-size:15px;padding:0 2px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
 .fila{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 .fila input,.campo{width:100%;min-height:52px;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:0 14px;font-size:17px}
-.fila input:focus,.campo:focus{border-color:var(--red);outline:none}
+.fila input:focus,.campo:focus{border-color:var(--red-txt);outline:none}
 #unirCodigo{text-transform:uppercase;letter-spacing:.2em;font-weight:800}
 .btn.rojo{background:var(--red);color:#fff}
 .btn.borde{background:var(--card);border:2px solid var(--line);color:var(--ink)}
@@ -111,7 +112,7 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
 .lista b{display:block;font-size:17px;overflow-wrap:anywhere}
 .lista small{color:var(--soft);font-size:13.5px}
 .lista .aca{font-size:12px;font-weight:800;background:var(--ink);color:var(--bg);border-radius:6px;padding:2px 7px}
-.pie{display:flex;justify-content:center;margin-top:28px}
+.pie{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 22px;margin-top:28px}
 </style>
 <main class="wrap">
 <section class="intro" id="intro" hidden>
@@ -138,7 +139,7 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
   <div class="bloque"><h2 class="sec">Unirme con un código</h2><p>¿Ya te pasaron un código de seis letras? Ponelo acá.</p>
     <form class="fila" id="unirForm"><input id="unirCodigo" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ABC234" aria-label="Código del grupo" required><button class="btn borde" type="submit">Unirme</button></form></div>
   <p class="msg" id="barraMsg" role="status"></p>
-  <div class="pie"><button type="button" class="link" id="salirCuenta">Cerrar sesión</button></div>
+  <div class="pie"><button type="button" class="link" data-a="salir" id="salirGrupo" hidden>Salir de este grupo</button><button type="button" class="link" id="salirCuenta">Cerrar sesión</button></div>
 </section>
 
 <style>
@@ -149,7 +150,7 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
 .note:empty{display:none}
 @media(max-width:720px){
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;margin:0;gap:0;background:var(--card);border-top:1px solid var(--line);padding:6px max(6px,var(--sl)) calc(6px + var(--sb)) max(6px,var(--sr));box-shadow:0 -6px 18px rgba(0,0,0,.08)}
-.tabs button{border:0;border-radius:12px;font-size:12.5px;padding:12px 1px;background:transparent;letter-spacing:-.1px}
+.tabs button{border:0;border-radius:12px;font-size:12.5px;padding:14px 1px;min-height:48px;background:transparent;letter-spacing:-.1px}
 .tabs button[aria-selected=true]{background:var(--red);color:#fff}
 #app{padding-bottom:calc(80px + var(--sb))}
 }
@@ -172,13 +173,14 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
 .chips button{flex:none;scroll-snap-align:start;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;font-size:14.5px;font-weight:600;white-space:nowrap;min-height:44px}
 .chips button.done{border-color:var(--teal);color:var(--teal)}
 .chips button.done::after{content:" ✓"}
+.chips .sep{flex:none;align-self:center;font-size:12.5px;font-weight:700;color:var(--soft);padding:0 2px 0 6px;white-space:nowrap}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#otrosSel button{max-width:min(62vw,240px);overflow:hidden;text-overflow:ellipsis}
 @media(min-width:721px){.chips{flex-wrap:wrap;overflow:visible}}
 </style>
 <section id="v-votar">
   <div class="seg" id="ruedas"></div>
   <div class="chips" id="murgas"></div>
-  <button type="button" class="flink" id="fichaBtn"></button>
 
 <style>
 .sheet{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-areas:"rows sum" "rows save";gap:0;background:var(--card);border:2px solid var(--line);border-radius:22px;overflow:clip}
@@ -191,12 +193,17 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
 .r .st{grid-row:2}
 .r input{grid-column:2;grid-row:2}
 .r.unset .v{color:var(--soft)}
-.r.unset input{opacity:.4}
+.r .hint{grid-column:2;grid-row:2;height:44px;display:flex;align-items:center;justify-content:center;border:2px dashed var(--line);border-radius:12px;color:var(--soft);font-size:14px;font-weight:600;pointer-events:none}
+.r:not(.unset) .hint{display:none}
+.r.unset input{opacity:0}
 .st{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:transparent;font-weight:800;font-size:22px;line-height:1}
 .st:active{background:var(--line)}
 input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--red);touch-action:pan-y}
 .sum{grid-area:sum;background:var(--red);color:#fff;padding:20px 18px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;align-content:start;gap:4px 12px}
-.sum .lab{font-weight:700;font-size:15px;line-height:1.25;grid-column:1/-1}
+.sum .lab{font-weight:700;font-size:15px;line-height:1.25;grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sum .lab span{min-width:0}
+.fbtn{flex:none;position:relative;border:0;border-radius:999px;background:#fff;color:var(--red);font-weight:800;font-size:13.5px;padding:6px 12px}
+.fbtn::after{content:"";position:absolute;inset:-8px -6px}
 .sum .big{font-family:"Bowlby One",Impact,sans-serif;font-size:clamp(44px,8vw,80px);line-height:.95;white-space:nowrap}
 .sum .of{font-size:14px;opacity:.9;align-self:center}
 .meter{grid-column:1/-1;height:10px;border-radius:999px;background:rgba(255,255,255,.25);overflow:hidden;margin-top:6px}
@@ -210,6 +217,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--red);touch-
 .btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
 .saved{font-size:14px;min-height:1.3em;font-weight:600}
 @media(max-width:720px){
+.chips{margin-bottom:10px}
 .sheet{grid-template-columns:minmax(0,1fr);grid-template-areas:"sum" "rows" "save";border-radius:18px;overflow:visible}
 .sum{position:sticky;top:0;z-index:5;border-radius:16px 16px 0 0;padding:12px 14px 10px;box-shadow:0 6px 14px rgba(0,0,0,.12)}
 .sum .lab{font-size:14px}
@@ -220,7 +228,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--red);touch-
 </style>
   <div class="sheet">
     <div class="sum">
-      <div class="lab" id="sTitle"></div>
+      <div class="lab"><span id="sTitle"></span><button type="button" class="fbtn" id="fichaBtn">Ficha</button></div>
       <div class="big" id="sBig">—</div>
       <div class="of" id="sOf"></div>
       <div class="meter"><i id="sBar"></i></div>
@@ -259,6 +267,7 @@ details>summary::-webkit-details-marker{display:none}
 .box{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:11px 13px;font-size:15px}
 .box b{display:block;font-size:13px;color:var(--soft);font-weight:600}
 .box span{font-weight:800}
+.box .bv{display:block;font-style:normal;font-size:13.5px;color:var(--soft);margin-top:2px;font-variant-numeric:tabular-nums}
 .empty{padding:20px;color:var(--soft)}
 .vacio{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}
 .vacio img{width:64px;height:auto;display:block}
@@ -266,7 +275,7 @@ details>summary::-webkit-details-marker{display:none}
 #otrosSel{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
 </style>
 <section id="v-mios" hidden></section>
-<section id="v-otros" hidden><div class="seg" id="otrosSel"></div><div id="otrosBody"></div></section>
+<section id="v-otros" hidden><div class="chips" id="otrosSel" aria-label="Elegí a quién mirar"></div><div id="otrosBody"></div></section>
 <section id="v-general" hidden></section>
 <style>
 .flink{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--red);font-weight:800;font-size:15px;padding:4px 0 12px;min-height:44px}
@@ -361,7 +370,7 @@ $("ruedas").innerHTML=R.map(([k,l])=>`<button type="button" data-r="${k}">${l}</
 $("ruedas").onclick=e=>{const b=e.target.closest("button");if(!b)return;rueda=b.dataset.r;loadEditor();render()};
 $("murgas").onclick=e=>{const b=e.target.closest("button");if(!b)return;murga=+b.dataset.m;loadEditor();render();centerChip()};
 const centerChip=()=>{const b=$("murgas").querySelector('[aria-pressed="true"]');if(b)b.scrollIntoView({block:"nearest",inline:"center"})};
-$("rows").innerHTML=S.map(([n,h],i)=>`<div class="r unset" id="row${i}"><label for="rg${i}">${n}${h?` <small>· ${h}</small>`:""}</label><span class="v" id="v${i}">—</span><button class="st" type="button" data-i="${i}" data-d="-1" aria-label="Menos ${n}">−</button><input id="rg${i}" type="range" min="0" max="24" step="1" value="12" data-i="${i}"><button class="st" type="button" data-i="${i}" data-d="1" aria-label="Más ${n}">+</button></div>`).join("");
+$("rows").innerHTML=S.map(([n,h],i)=>`<div class="r unset" id="row${i}"><label for="rg${i}">${n}${h?` <small>· ${h}</small>`:""}</label><span class="v" id="v${i}">—</span><button class="st" type="button" data-i="${i}" data-d="-1" aria-label="Menos ${n}">−</button><span class="hint" aria-hidden="true">Sin nota · tocá o usá − +</span><input id="rg${i}" type="range" min="0" max="24" step="1" value="12" data-i="${i}"><button class="st" type="button" data-i="${i}" data-d="1" aria-label="Más ${n}">+</button></div>`).join("");
 $("rows").addEventListener("input",e=>{const i=e.target.dataset.i;if(i==null)return;notas[i]=+e.target.value;dirty=true;paintEditor()});
 $("rows").addEventListener("click",e=>{const b=e.target.closest(".st");if(!b)return;const i=+b.dataset.i;const c=notas[i]==null?12:notas[i];notas[i]=Math.min(24,Math.max(0,c+(+b.dataset.d)));dirty=true;paintEditor()});
 $("com").addEventListener("input",()=>{dirty=true});
@@ -378,7 +387,7 @@ const id=vid(me,rueda,murga);$("save").disabled=true;$("saved").textContent="Gua
 const fila={grupo_id:grupo.id,user_id:me,rueda,murga:M[murga],notas:notas.slice(),comentario:$("com").value.slice(0,1000),actualizado:new Date().toISOString()};
 const {error}=await sb.from("votos").upsert(fila,{onConflict:"grupo_id,user_id,rueda,murga"});
 if(error){$("saved").textContent=navigator.onLine===false?"Estás sin conexión: guardá cuando vuelva la señal.":"No se pudo guardar, probá de nuevo."}
-else{votes[id]=aVoto(fila);dirty=false;$("saved").textContent="Guardado ✓";render()}
+else{votes[id]=aVoto(fila);dirty=false;$("saved").textContent="Guardado ✓";render();centerChip()}
 $("save").disabled=false};
 $("del").onclick=async()=>{const id=vid(me,rueda,murga);if(!votes[id]){notas=Array(9).fill(null);$("com").value="";dirty=false;paintEditor();return}
 if(!sb||!grupo)return;const {error}=await sb.from("votos").delete().match({grupo_id:grupo.id,user_id:me,rueda,murga:M[murga]});
@@ -409,10 +418,11 @@ const render=()=>{if(!me||!grupo)return;
 document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.v==view));
 ["votar","mios","otros","general","murgas"].forEach(v=>$("v-"+v).hidden=v!=view);
 document.querySelectorAll("#ruedas button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.r==rueda));
-$("murgas").innerHTML=M.map((m,i)=>`<button type="button" data-m="${i}" aria-pressed="${i==murga}" class="${votes[vid(me,rueda,i)]?"done":""}">${esc(m)}</button>`).join("");
+{const hecho=i=>!!votes[vid(me,rueda,i)],orden=M.map((m,i)=>i).sort((a,b)=>hecho(a)-hecho(b)||a-b),falta=orden.filter(i=>!hecho(i)).length;
+$("murgas").innerHTML=orden.map(i=>`${i===orden[falta]&&falta?`<span class="sep" aria-hidden="true">Ya puntuadas</span>`:""}<button type="button" data-m="${i}" aria-pressed="${i==murga}" class="${hecho(i)?"done":""}">${esc(M[i])}</button>`).join("")}
 paintEditor();
 const c=calc();
-$("fichaBtn").textContent=`Ver ficha de ${M[murga]} →`;
+$("fichaBtn").setAttribute("aria-label",`Ver la ficha de ${M[murga]}`);
 if(view=="murgas")murgasView();
 if(view=="mios")$("v-mios").innerHTML=rankOf(c,me,true);
 if(view=="otros"){const others=P.filter(p=>p!=me);if(!others.includes(otro))otro=others[0];
@@ -420,9 +430,9 @@ if(!others.length){$("otrosSel").innerHTML="";$("otrosBody").innerHTML=`<h2 clas
 else{$("otrosSel").innerHTML=others.map(p=>`<button type="button" data-p="${p}" aria-pressed="${p==otro}">${esc(nm(p))}</button>`).join("");$("otrosBody").innerHTML=rankOf(c,otro,false)}}
 if(view=="general"){const rows=c.rows.filter(r=>r.tot!=null).sort((a,b)=>a.ptot-b.ptot);
 const av=c.jur.filter(j=>j.avg!=null).map(j=>j.avg),hi=Math.max(...av),lo=Math.min(...av);
-$("v-general").innerHTML=`<h2 class="sec">Ranking general</h2>`+(rows.length?`<ol class="rank">${rows.map(r=>`<li><details><summary class="it${r.ptot==1?" top1":""}"><span class="pos">${r.ptot}</span><span class="mid"><b>${esc(r.m)}${r.ps12&&r.ps12<=10?`<span class="lig">liguilla</span>`:""}</b><small>1ª ${fmt(r.by.r1)} · 2ª ${fmt(r.by.r2)} · Lig ${fmt(r.by.lig)}</small></span><span class="tot">${fmt(r.tot)}<small>${r.n} voto${r.n==1?"":"s"}</small></span></summary><div class="per">${P.map(p=>`<span>${esc(nm(p))}<b>${fmt(r.per[p])}</b></span>`).join("")}</div></details></li>`).join("")}</ol><p class="note" style="margin-top:8px">Tocá una murga para ver el total de cada uno.</p>`:vacio("Cuando alguien de la barra guarde un voto completo, el ranking arranca acá."))+
-`<h2 class="sec">Menciones</h2><div class="grid3">${c.rub.map(r=>`<div class="box"><b>${r.n}</b><span>${r.best?esc(r.best):"—"}</span>${r.best?` · ${f1(r.bv)}`:""}</div>`).join("")}</div>`+
-`<h2 class="sec">El jurado</h2><div class="grid3">${c.jur.map(j=>`<div class="box"><b>${esc(nm(j.p))}</b><span>${j.avg==null?"sin votos":"nota media "+f1(j.avg)}</span>${j.n?` · ${j.n} voto${j.n==1?"":"s"}`:""}${av.length>1&&j.avg==hi?" · el más generoso":""}${av.length>1&&j.avg==lo?" · el más exigente":""}</div>`).join("")}</div>`}};
+$("v-general").innerHTML=`<h2 class="sec">Ranking general</h2>`+(rows.length?`<ol class="rank">${rows.map(r=>`<li><details><summary class="it${r.ptot==1?" top1":""}"><span class="pos">${r.ptot}</span><span class="mid"><b>${esc(r.m)}${r.ps12&&r.ps12<=10&&r.by.r1!=null&&r.by.r2!=null?`<span class="lig">va a Liguilla</span>`:""}</b><small>1ª ${fmt(r.by.r1)} · 2ª ${fmt(r.by.r2)} · Lig ${fmt(r.by.lig)}</small></span><span class="tot">${fmt(r.tot)}<small>${r.n} voto${r.n==1?"":"s"}</small></span></summary><div class="per">${P.map(p=>`<span>${esc(nm(p))}<b>${fmt(r.per[p])}</b></span>`).join("")}</div></details></li>`).join("")}</ol><p class="note" style="margin-top:8px">Tocá una murga para ver el total de cada uno.</p>`:vacio("Cuando alguien de la barra guarde un voto completo, el ranking arranca acá."))+
+`<h2 class="sec">Menciones</h2><div class="grid3">${c.rub.map(r=>`<div class="box"><b>${r.n}</b><span>${r.best?esc(r.best):"—"}</span>${r.best?`<em class="bv">${f1(r.bv)} de promedio</em>`:""}</div>`).join("")}</div>`+
+`<h2 class="sec">El jurado</h2><div class="grid3">${c.jur.map(j=>`<div class="box"><b>${esc(nm(j.p))}</b><span>${j.avg==null?"sin votos":"nota media "+f1(j.avg)}</span>${j.n?`<em class="bv">${j.n} voto${j.n==1?"":"s"}${av.length>1&&j.avg==hi?" · el más generoso":""}${av.length>1&&j.avg==lo?" · el más exigente":""}</em>`:""}</div>`).join("")}</div>`}};
 
 /* fichas de murgas */
 const nT=m=>(FICHAS[m]?.t||[]).length;
@@ -549,6 +559,7 @@ const entrar=async g=>{
   grupo=g;LS.set("pierrot.grupo",g.id);otro=null;
   st.textContent="Cargando la barra…";
   await cargarIntegrantes();await cargarVotos();suscribir();
+  {const f=M.findIndex((m,i)=>!votes[vid(me,rueda,i)]);murga=f<0?0:f}
   pantalla="app";view="mios";show();window.scrollTo(0,0)};
 
 /* pantalla de grupos */
@@ -564,8 +575,8 @@ const renderBarra=()=>{
     <div class="cod"><div><small>Código para invitar</small><span>${esc(grupo.codigo)}</span></div></div>
     <div class="acc"><button type="button" class="btn main" data-a="compartir">Invitar</button><button type="button" class="btn ghost" data-a="copiar">Copiar código</button></div>
     <ul class="gente">${P.map(id=>`<li class="${id==me?"yo2":""}">${esc(id==me?"Vos":nm(id))}</li>`).join("")}</ul>
-    <button type="button" class="btn main ir" data-a="ir">Ir a puntuar →</button></div>
-    <div class="pie" style="margin-top:6px"><button type="button" class="link" data-a="salir">Salir de este grupo</button></div>`:"";
+    <button type="button" class="btn main ir" data-a="ir">Ir a puntuar →</button></div>`:"";
+  $("salirGrupo").hidden=!grupo;
   const otros=grupos.filter(g=>!grupo||g.id!=grupo.id);
   $("bloqueGrupos").hidden=!otros.length;
   $("bloqueGrupos").querySelector("h2").textContent=grupo?"Tus otros grupos":"Tus grupos";
